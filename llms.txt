@@ -9,7 +9,7 @@ The software projects listed here are independent, personal open-source work.
 - [Home](https://drthyang.github.io/): overview, capabilities and recent highlights
 - [About](https://drthyang.github.io/about/): background, technical strengths and education
 - [Research](https://drthyang.github.io/research/): LLM agents for scattering analysis; topology and magnetism in kagome metals; local order beyond the average structure; lattice dynamics from RMC models
-- [AI Agents](https://drthyang.github.io/agents/): how the AI agents in these tools are built: agents on tested scientific cores, with numbers and guardrails in code
+- [AI Agents](https://drthyang.github.io/agents/): how the AI agents in these tools are built: a fixed list of tools on tested scientific cores, with numbers and guardrails in code
 - [Tools](https://drthyang.github.io/software/): the research software, with links to each web app and repository
 - [Publications](https://drthyang.github.io/publications/): peer-reviewed papers and preprints, including first-author work in Nature Communications and JACS
 

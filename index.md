@@ -358,7 +358,7 @@ description: "Tsung-Han Yang, Ph.D.: materials physicist building physics-ground
 <h2 class="home-section-title">📌 Recent highlights</h2>
 
 * [**[Preprint]**](https://arxiv.org/abs/2609.09699) First-author **arXiv preprint (2026, under review)** on Mn<sub>3</sub>Sn, showing that correlated local disorder enables an anomalous Hall response forbidden by the average crystal and magnetic symmetry.
-* [**[AI Agents]**](/agents/) **AI agents for scattering analysis:** one design across my scattering tools &mdash; agents on tested scientific cores, with numbers and guardrails in code. Early, solo work, with its limits stated.
+* [**[AI Agents]**](/agents/) **AI agents for scattering analysis:** one design across my scattering tools &mdash; a fixed list of tools on tested scientific cores, with numbers and guardrails in code. Early, solo work, with its limits stated.
 * [**[Software]**](/software/) **MATERIA Workbench (public beta):** crystal & magnetic structure refinement in the browser, cross-checked against GSAS-II and PDFfit2, with MATERIA Copilot, an in-app AI agent whose changes you approve and can undo.
 * [**[Publication]**](/publications/) First-author **Nature Communications (2026)** study on Mn<sub>3</sub>Ga, revealing an intrinsic topological Weyl phase transition near room temperature driven by a magnetostructural transformation.
 * [**[Software]**](/software/) **Athanor (exploratory):** a closed-loop prototype testing whether an LLM agent can help drive materials screening, compared against non-LLM baselines.

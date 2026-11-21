@@ -4,7 +4,7 @@ title: "AI Agents for Scattering Analysis"
 permalink: /agents/
 author_profile: true
 classes: wide
-excerpt: "One design for the AI agents in my scattering tools: agents on tested scientific cores, with numbers and guardrails in code."
+excerpt: "One design for the AI agents in my scattering tools: a fixed list of tools on tested scientific cores, with numbers and guardrails in code."
 ---
 
 <style>
@@ -208,6 +208,41 @@ excerpt: "One design for the AI agents in my scattering tools: agents on tested 
   .ag-limits li:last-child { margin-bottom: 0; }
   .ag-limits strong { color: #ffffff; }
 
+  /* Security: risk table */
+  .ag-risk {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .ag-risk-row {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr 1.1fr;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .ag-risk-row:first-child { border-top: 0; }
+  .ag-risk-row > div {
+    padding: 0.8rem 1.1rem;
+    color: #b0b0b0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+  .ag-risk-row > div:first-child { color: #ffffff; font-weight: 600; }
+  .ag-risk-head {
+    background: rgba(79, 172, 254, 0.07);
+  }
+  .ag-risk-head > div,
+  .ag-risk-head > div:first-child {
+    color: #4facfe;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .ag-risk-note {
+    color: #8fa8bd;
+    font-size: 0.85rem;
+    margin: 0.6rem 0 0;
+  }
+
   .ag-cta-row {
     display: flex;
     justify-content: center;
@@ -223,20 +258,42 @@ excerpt: "One design for the AI agents in my scattering tools: agents on tested 
     .ag-pattern-grid,
     .ag-tool-grid,
     .ag-case-grid { grid-template-columns: 1fr; }
+    .ag-risk-head { display: none; }
+    .ag-risk-row { grid-template-columns: 1fr; padding: 0.5rem 0; }
+    .ag-risk-row > div { padding: 0.25rem 1.1rem; }
+    .ag-risk-row > div[data-label]::before {
+      content: attr(data-label) ": ";
+      color: #4facfe;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
   }
 </style>
 
 <p class="ag-lede">
-  I have been adding AI agents to the scattering software I build. They share one design: <strong>the agent works on top of a tested scientific core and calls the same code the buttons call; refined values and metrics come from that code, not from the model.</strong>
+  I have been adding AI agents to the scattering software I build. They share one design: <strong>the agent can act only through a fixed list of tools, and each tool runs the same tested code the buttons run; refined values and metrics come from that code, not from the model.</strong>
 </p>
 
-<h2 class="ag-section-title">One pattern</h2>
+<figure class="ag-figure">
+  <img src="/assets/images/agent-tool-architecture.svg" alt="How the agents are constrained: the language model, local or cloud, can only send tool calls to a fixed list of agent tools in the browser. The tools check their inputs, ask for approval and can be undone; they call the engine and the data, which run locally, and read written skills. There is no tool for files, the shell, the web or code execution.">
+  <figcaption>The tool list is the model&#39;s only way in.</figcaption>
+</figure>
+
+<h2 class="ag-section-title">Tool design</h2>
 <p class="ag-section-sub">Six choices that run through the tools.</p>
 
 <div class="ag-pattern-grid">
   <div class="ag-pattern">
-    <h4>A tested core first</h4>
-    <p>The science is deterministic, unit-tested code (1,700+ tests in MATERIA alone). The agent is a new way in, not a new engine.</p>
+    <h4>The tool list is the only way in</h4>
+    <p>The model cannot reach the data or the engine directly. It can only call a fixed list of tools, and none of them reads files, runs a shell, browses the web or executes code.</p>
+  </div>
+  <div class="ag-pattern">
+    <h4>A tool call is a button press</h4>
+    <p>Each tool runs the same tested code as the page&#39;s own control (1,700+ tests in MATERIA alone), so the agent can do nothing the page cannot. MATERIA and NEXPLAN serve the same code to other agents over MCP.</p>
+  </div>
+  <div class="ag-pattern">
+    <h4>Checked, approved, undoable</h4>
+    <p>Every input is validated before a tool runs. In MATERIA and NEBULA3D a change waits for your approval, or runs in Auto if you choose, and every change can be undone.</p>
   </div>
   <div class="ag-pattern">
     <h4>Numbers come from code</h4>
@@ -244,26 +301,13 @@ excerpt: "One design for the AI agents in my scattering tools: agents on tested 
   </div>
   <div class="ag-pattern">
     <h4>Guardrails in code</h4>
-    <p>Rules a prompt could forget are enforced in code, from correlation limits to a hard-limit veto.</p>
-  </div>
-  <div class="ag-pattern">
-    <h4>Evals from real failures</h4>
-    <p>A failure on real data becomes a test, so the fix stays fixed: MATERIA&#39;s ten eval scenarios replay in CI.</p>
+    <p>Rules a prompt could forget are enforced in code, from correlation limits to a hard-limit veto. A failure on real data becomes a test that replays in CI.</p>
   </div>
   <div class="ag-pattern">
     <h4>Local or cloud models</h4>
-    <p>The agents run on a local model (Ollama, LM Studio) or a cloud one, so unpublished data need not leave the machine.</p>
-  </div>
-  <div class="ag-pattern">
-    <h4>MCP hand-offs</h4>
-    <p>MATERIA and NEXPLAN are also MCP tool servers, and NEXPLAN writes inputs in the formats MATERIA, NEBULA3D and the NeXus Viewer read.</p>
+    <p>With a local model (Ollama, LM Studio) nothing leaves the machine. With a cloud model, the conversation and the tool results go to the provider you choose.</p>
   </div>
 </div>
-
-<figure class="ag-figure">
-  <img src="/assets/images/materia-architecture.svg" alt="MATERIA architecture: the web app UI, MATERIA Copilot, the MCP server and web workers sit on shared parsers and visualization, all calling a pure TypeScript scientific core of thirteen modules with more than 1,700 tests">
-  <figcaption>MATERIA: the page, MATERIA Copilot, the MCP server and the workers all call one tested core.</figcaption>
-</figure>
 
 <h2 class="ag-section-title">What each agent does</h2>
 <p class="ag-section-sub">Four scattering tools and one materials-screening experiment.</p>
@@ -368,6 +412,38 @@ excerpt: "One design for the AI agents in my scattering tools: agents on tested 
     <p>Six questions on the demo run: every tool call was valid, and the runs exposed four bugs, now fixed. Both models rated every answer &ldquo;achieved&rdquo;, so trust the checks, not the verdict.</p>
   </div>
 </div>
+
+<h2 class="ag-section-title">Security</h2>
+<p class="ag-section-sub">What could go wrong, what limits it, and what is still open.</p>
+
+<div class="ag-risk">
+  <div class="ag-risk-row ag-risk-head">
+    <div>Risk</div>
+    <div>What limits it</div>
+    <div>Still open</div>
+  </div>
+  <div class="ag-risk-row">
+    <div>The model takes an action nobody intended</div>
+    <div data-label="What limits it">A fixed tool list and checked inputs; approval and undo for every change.</div>
+    <div data-label="Still open">Approval only helps if the person reads the card.</div>
+  </div>
+  <div class="ag-risk-row">
+    <div>Data leaves the machine</div>
+    <div data-label="What limits it">With a local model nothing leaves, and the app sends no telemetry.</div>
+    <div data-label="Still open">With a cloud model, the conversation and the tool results go to that provider.</div>
+  </div>
+  <div class="ag-risk-row">
+    <div>Text in a loaded file steers the model</div>
+    <div data-label="What limits it">It can still only call the tools, changes need approval, and the chat renders no links, images or HTML.</div>
+    <div data-label="Still open">Bounded, not prevented.</div>
+  </div>
+  <div class="ag-risk-row">
+    <div>The API key or the app code is compromised</div>
+    <div data-label="What limits it">A static page with no server of mine; the key stays in the browser.</div>
+    <div data-label="Still open">No independent security review yet.</div>
+  </div>
+</div>
+<p class="ag-risk-note">Checked in the MATERIA source code, November 2026.</p>
 
 <h2 class="ag-section-title">Limits</h2>
 <p class="ag-section-sub">What this work has not shown yet.</p>

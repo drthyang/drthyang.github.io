@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" role="img" aria-labelledby="title desc">
+  <title id="title">How the agents are constrained</title>
+  <desc id="desc">The language model, local or cloud, can only send tool calls to a fixed list of agent tools inside the browser. The tools check their inputs, ask for approval and can be undone; they call the engine and the data, which run locally, and read written skills. There is no tool for files, the shell, the web or code execution.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7d93aa"/>
+    </marker>
+    <marker id="arrow-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#55657a"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="500" fill="#090d12"/>
+
+  <!-- The browser boundary -->
+  <rect x="300" y="36" width="672" height="330" rx="14" fill="#0c141d" stroke="#4facfe" stroke-opacity="0.5" stroke-width="1.6" stroke-dasharray="9 7"/>
+  <text x="952" y="66" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#6fb7f0">In the browser</text>
+
+  <!-- LLM -->
+  <rect x="28" y="150" width="192" height="112" rx="10" fill="#10161f" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.6"/>
+  <text x="124" y="198" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#eaf4ff">LLM</text>
+  <text x="124" y="230" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" fill="#9fb4c8">local or cloud</text>
+
+  <!-- LLM <-> tools -->
+  <line x1="226" y1="188" x2="322" y2="188" stroke="#7d93aa" stroke-width="2.4" marker-end="url(#arrow)"/>
+  <text x="262" y="174" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" fill="#b9cde0">tool call</text>
+  <line x1="322" y1="226" x2="226" y2="226" stroke="#7d93aa" stroke-width="2.4" marker-end="url(#arrow)"/>
+  <text x="262" y="252" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" fill="#b9cde0">results</text>
+
+  <!-- Agent tools -->
+  <rect x="330" y="92" width="384" height="246" rx="10" fill="#10233c" stroke="#4facfe" stroke-opacity="0.85" stroke-width="2"/>
+  <text x="522" y="138" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#eaf4ff">Agent tools</text>
+  <text x="522" y="168" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" fill="#b9cde0">the only actions the model can take</text>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#eaf4ff" text-anchor="middle">
+    <rect x="354" y="198" width="160" height="42" rx="21" fill="#4facfe" fill-opacity="0.14" stroke="#4facfe" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="434" y="225">Fixed list</text>
+    <rect x="530" y="198" width="160" height="42" rx="21" fill="#4facfe" fill-opacity="0.14" stroke="#4facfe" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="610" y="225">Inputs checked</text>
+    <rect x="354" y="256" width="160" height="42" rx="21" fill="#4facfe" fill-opacity="0.14" stroke="#4facfe" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="434" y="283">Approval</text>
+    <rect x="530" y="256" width="160" height="42" rx="21" fill="#4facfe" fill-opacity="0.14" stroke="#4facfe" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="610" y="283">Undo</text>
+  </g>
+
+  <!-- Engine and data -->
+  <rect x="764" y="92" width="184" height="108" rx="10" fill="#4facfe"/>
+  <text x="856" y="138" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#06121f">Engine and data</text>
+  <text x="856" y="168" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" fill="#0b2740">run locally</text>
+  <line x1="720" y1="132" x2="758" y2="132" stroke="#7d93aa" stroke-width="2.4" marker-end="url(#arrow)"/>
+  <line x1="758" y1="162" x2="720" y2="162" stroke="#7d93aa" stroke-width="2.4" marker-end="url(#arrow)"/>
+
+  <!-- Skills -->
+  <rect x="764" y="230" width="184" height="108" rx="10" fill="#10161f" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.6"/>
+  <text x="856" y="276" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#eaf4ff">Skills</text>
+  <text x="856" y="306" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" fill="#9fb4c8">the written method</text>
+  <line x1="758" y1="284" x2="720" y2="284" stroke="#7d93aa" stroke-width="2.4" marker-end="url(#arrow)"/>
+
+  <!-- What the model cannot reach -->
+  <path d="M 124 268 L 124 440 L 172 440" fill="none" stroke="#55657a" stroke-width="2.2" stroke-dasharray="7 6"/>
+  <circle cx="190" cy="440" r="16" fill="#090d12" stroke="#8fa3b8" stroke-width="2"/>
+  <path d="M 181 431 L 199 449 M 199 431 L 181 449" stroke="#8fa3b8" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="210" y1="440" x2="246" y2="440" stroke="#55657a" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#arrow-dim)"/>
+  <text x="262" y="446" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#9fb4c8">No tool for</text>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#9fb4c8" text-anchor="middle">
+    <rect x="382" y="418" width="104" height="44" rx="22" fill="none" stroke="#8fa3b8" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="6 5"/>
+    <text x="434" y="446">Files</text>
+    <rect x="500" y="418" width="104" height="44" rx="22" fill="none" stroke="#8fa3b8" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="6 5"/>
+    <text x="552" y="446">Shell</text>
+    <rect x="618" y="418" width="104" height="44" rx="22" fill="none" stroke="#8fa3b8" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="6 5"/>
+    <text x="670" y="446">Web</text>
+    <rect x="736" y="418" width="212" height="44" rx="22" fill="none" stroke="#8fa3b8" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="6 5"/>
+    <text x="842" y="446">Code execution</text>
+  </g>
+</svg>

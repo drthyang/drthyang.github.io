@@ -213,10 +213,10 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
         </div>
       </div>
       <p class="project-description">
-        The expert loop in scattering analysis — freeing parameters, judging residuals, grading a reduction — never got automated. I study how much of it LLM agents can help with when given real domain tools instead of chat, with <a href="/agents/">one design across my tools</a>: the agent sits on a tested scientific core, and numbers and rules live in code. It is live in <a href="https://drthyang.github.io/materia-platform/" target="_blank" rel="noopener noreferrer">MATERIA</a>, <a href="https://drthyang.github.io/nebula3d/" target="_blank" rel="noopener noreferrer">NEBULA3D</a>, <a href="https://drthyang.github.io/rmc-toolkits/" target="_blank" rel="noopener noreferrer">RMCProfile Workbench</a> (AI Copilot, beta) and <a href="https://drthyang.github.io/nexplan/" target="_blank" rel="noopener noreferrer">NEXPLAN</a> (MCP tools); Athanor tests agent-driven screening against non-LLM baselines. All of it is independent, personal open-source work.
+        The expert loop in scattering analysis — freeing parameters, judging residuals, grading a reduction — never got automated. I study how much of it LLM agents can help with when they act only through a fixed list of tested domain tools, with numbers and rules in code (<a href="/agents/">one design across my tools</a>). It is live in <a href="https://drthyang.github.io/materia-platform/" target="_blank" rel="noopener noreferrer">MATERIA</a>, <a href="https://drthyang.github.io/nebula3d/" target="_blank" rel="noopener noreferrer">NEBULA3D</a>, <a href="https://drthyang.github.io/rmc-toolkits/" target="_blank" rel="noopener noreferrer">RMCProfile Workbench</a> (beta) and <a href="https://drthyang.github.io/nexplan/" target="_blank" rel="noopener noreferrer">NEXPLAN</a> (MCP tools); Athanor tests agent-driven screening against non-LLM baselines. All of it is independent, personal open-source work.
       </p>
       <p class="project-outcome">
-        <strong>Grounding principles:</strong> physics-based tools the agent must call, numbers and guardrails in code, actions a person can review, local-first models, and evals from real failures — not demos.
+        <strong>Grounding principles:</strong> changes a person approves and can undo, local-first models, and evals from real failures — not demos.
       </p>
       <div class="project-tags">
         <span class="tag">LLM Agents</span>
@@ -226,7 +226,7 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
       </div>
     </div>
     <div class="project-figure">
-      <img src="/assets/images/materia-architecture.svg" alt="MATERIA architecture: the web app UI, MATERIA Copilot, the MCP agent server, and web workers sit on shared parsers and visualization, all calling a pure TypeScript scientific core of thirteen modules validated by more than 1,700 tests">
+      <img src="/assets/images/agent-tool-architecture-compact.svg" alt="How the agents are constrained: the language model, local or cloud, can only send tool calls to a fixed list of agent tools in the browser. The tools check their inputs, ask for approval and can be undone; they call the engine and the data, which run locally, and read written skills. There is no tool for files, the shell, the web or code execution.">
     </div>
   </div>
 
@@ -237,12 +237,11 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
         <span class="project-title">Topology &times; Magnetism in Kagome Metals</span>
         <div class="project-links-wrapper">
           <a class="project-link" href="https://doi.org/10.1038/s41467-026-71683-7" target="_blank" rel="noopener noreferrer">Nat. Commun.</a>
-          <a class="project-link" href="https://arxiv.org/abs/2609.09699" target="_blank" rel="noopener noreferrer">Preprint</a>
           <a class="project-link" href="/publications/">Publications</a>
         </div>
       </div>
       <p class="project-description">
-        Kagome magnets host Weyl nodes and anomalous transport that the lattice can in principle switch — if you find a material where the switch operates. My first-author <strong>Nature Communications (2026)</strong> study of Mn<sub>3</sub>Ga found exactly that: an intrinsic topological Weyl phase transition driven by a magnetostructural transformation near room temperature. A new preprint on Mn<sub>3</sub>Sn (<strong>arXiv 2026</strong>) adds the disorder side: correlated local distortions enable an anomalous Hall response that the average symmetry forbids.
+        <strong>Can the lattice switch a Weyl state?</strong> In Mn<sub>3</sub>Ga, neutron diffraction resolved the monoclinic distortion and the magnetic structure across a transition near room temperature. The Weyl points rearrange and the anomalous Hall conductivity reverses sign (<strong>Nat. Commun. 2026</strong>, first author).
       </p>
       <p class="project-outcome">
         <strong>Why it matters:</strong> a lattice-coupled route between distinct Weyl states near room temperature — a potential pathway toward antiferromagnetic spintronics.
@@ -266,11 +265,18 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
         <span class="project-title">Hidden Local Order Beyond the Average Structure</span>
         <div class="project-links-wrapper">
           <a class="project-link" href="https://doi.org/10.1021/jacs.4c09387" target="_blank" rel="noopener noreferrer">JACS</a>
+          <a class="project-link" href="https://arxiv.org/abs/2609.09699" target="_blank" rel="noopener noreferrer">Preprint</a>
           <a class="project-link" href="/publications/">Publications</a>
         </div>
       </div>
       <p class="project-description">
-        Average structures hide the physics. Using PDF, diffuse scattering, large-box RMC modeling, and symmetry-mode analysis, I resolve the distortions behind emergent order: local symmetry breaking emerging <em>with</em> antiferromagnetic order in kagome (Co,Fe)Sn (<strong>JACS 2024</strong>), quadrupolar ordering and spin-orbital dimers in GaNb<sub>4</sub>Se<sub>8</sub> (<strong>PRB 2024</strong>), and bond ordering in the cluster Mott insulator GaTa<sub>4</sub>Se<sub>8</sub> (<strong>PRR 2022</strong>).
+        <strong>What happens locally when the spins order?</strong> In kagome (Co,Fe)Sn the average structure stays hexagonal, while PDF and large-box RMC show a local orthorhombic distortion setting in with antiferromagnetic order (<strong>JACS 2024</strong>).
+      </p>
+      <p class="project-description">
+        <strong>Why is there a Hall signal that symmetry forbids?</strong> In Mn<sub>3</sub>Sn, a local lattice distortion and out-of-plane spin canting together lift the symmetry constraint on the Hall response (<strong>arXiv 2026</strong>).
+      </p>
+      <p class="project-description">
+        <strong>Also:</strong> quadrupolar order and spin-orbital dimers in GaNb<sub>4</sub>Se<sub>8</sub> (<strong>PRB 2024</strong>), and bond ordering in GaTa<sub>4</sub>Se<sub>8</sub> (<strong>PRR 2022</strong>).
       </p>
       <p class="project-outcome">
         <strong>The thread:</strong> disorder is not noise — quantifying it is what turns a structure into a mechanism.
