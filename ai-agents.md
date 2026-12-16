@@ -320,7 +320,7 @@ excerpt: "One design for the AI agents in my scattering tools: a fixed list of t
     </div>
     <p>A Copilot beside a powder or PDF fit, on Claude or a local model, that works through the page&#39;s own controls. You approve each change or let it run in <em>Auto</em>; every change can be undone, and the engine, not the model, computes the refined values. An MCP server opens the same core to other agents.</p>
     <div class="ag-tool-links">
-      <a href="https://drthyang.github.io/materia-platform/" target="_blank" rel="noopener noreferrer">Launch ▶</a>
+      <a href="https://drthyang.com/materia-platform/" target="_blank" rel="noopener noreferrer">Launch ▶</a>
       <a href="https://github.com/drthyang/materia-platform" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </div>
@@ -332,7 +332,7 @@ excerpt: "One design for the AI agents in my scattering tools: a fixed list of t
     </div>
     <p>An agent beside every page of the 3D-ΔPDF console, on a local or cloud model. It grades each reduction stage from unit-tested metrics, checks the ΔPDF against the crystal&#39;s symmetry, and tunes the pipeline from a checked catalog; a trial past a hard limit cannot win.</p>
     <div class="ag-tool-links">
-      <a href="https://drthyang.github.io/nebula3d/" target="_blank" rel="noopener noreferrer">Launch ▶</a>
+      <a href="https://drthyang.com/nebula3d/" target="_blank" rel="noopener noreferrer">Launch ▶</a>
       <a href="https://github.com/drthyang/nebula3d" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </div>
@@ -344,7 +344,7 @@ excerpt: "One design for the AI agents in my scattering tools: a fixed list of t
     </div>
     <p>A chatbox on every page, on a local or cloud model, that answers questions about a reverse Monte Carlo run by calling the Workbench&#39;s own analyses; deterministic checks read each result. The Workbench is live; the Copilot is not deployed yet.</p>
     <div class="ag-tool-links">
-      <a href="https://drthyang.github.io/rmc-toolkits/" target="_blank" rel="noopener noreferrer">Launch ▶</a>
+      <a href="https://drthyang.com/rmc-toolkits/" target="_blank" rel="noopener noreferrer">Launch ▶</a>
       <a href="https://github.com/drthyang/rmc-toolkits" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </div>
@@ -356,7 +356,7 @@ excerpt: "One design for the AI agents in my scattering tools: a fixed list of t
     </div>
     <p>My personal SNS experiment planner serves its calculations to agents as MCP tools, with hand-off tools that write the next tool&#39;s inputs: an instrument file for MATERIA, symmetry operations and Bragg positions for NEBULA3D and the NeXus Viewer.</p>
     <div class="ag-tool-links">
-      <a href="https://drthyang.github.io/nexplan/" target="_blank" rel="noopener noreferrer">Launch ▶</a>
+      <a href="https://drthyang.com/nexplan/" target="_blank" rel="noopener noreferrer">Launch ▶</a>
       <a href="https://github.com/drthyang/nexplan" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </div>

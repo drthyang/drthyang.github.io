@@ -300,7 +300,7 @@ description: "Tsung-Han Yang, Ph.D.: materials physicist building physics-ground
         <span class="mini-tag">AI Agent</span>
       </div>
       <div class="card-links">
-        <a class="launch" href="https://drthyang.github.io/materia-platform/">Launch ▶</a>
+        <a class="launch" href="https://drthyang.com/materia-platform/">Launch ▶</a>
         <a href="https://github.com/drthyang/materia-platform">GitHub</a>
       </div>
     </div>
@@ -316,7 +316,7 @@ description: "Tsung-Han Yang, Ph.D.: materials physicist building physics-ground
         <span class="mini-tag">AI Agent</span>
       </div>
       <div class="card-links">
-        <a class="launch" href="https://drthyang.github.io/nebula3d/">Launch ▶</a>
+        <a class="launch" href="https://drthyang.com/nebula3d/">Launch ▶</a>
         <a href="https://github.com/drthyang/nebula3d">GitHub</a>
       </div>
     </div>
@@ -332,7 +332,7 @@ description: "Tsung-Han Yang, Ph.D.: materials physicist building physics-ground
         <span class="mini-tag">RMCProfile</span>
       </div>
       <div class="card-links">
-        <a class="launch" href="https://drthyang.github.io/rmc-toolkits/">Launch ▶</a>
+        <a class="launch" href="https://drthyang.com/rmc-toolkits/">Launch ▶</a>
         <a href="https://github.com/drthyang/rmc-toolkits">GitHub</a>
       </div>
     </div>
@@ -348,7 +348,7 @@ description: "Tsung-Han Yang, Ph.D.: materials physicist building physics-ground
         <span class="mini-tag">INS</span>
       </div>
       <div class="card-links">
-        <a class="launch" href="https://drthyang.github.io/rmc-phonon-dynamics/">Launch ▶</a>
+        <a class="launch" href="https://drthyang.com/rmc-phonon-dynamics/">Launch ▶</a>
         <a href="https://github.com/drthyang/rmc-phonon-dynamics">GitHub</a>
       </div>
     </div>

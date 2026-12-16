@@ -208,12 +208,12 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
         <span class="project-title">Agentic AI for Science</span>
         <div class="project-links-wrapper">
           <a class="project-link" href="/agents/">AI Agents</a>
-          <a class="project-link" href="https://drthyang.github.io/materia-platform/" target="_blank" rel="noopener noreferrer">MATERIA ▶</a>
+          <a class="project-link" href="https://drthyang.com/materia-platform/" target="_blank" rel="noopener noreferrer">MATERIA ▶</a>
           <a class="project-link" href="/software/">All Tools</a>
         </div>
       </div>
       <p class="project-description">
-        The expert loop in scattering analysis — freeing parameters, judging residuals, grading a reduction — never got automated. I study how much of it LLM agents can help with when they act only through a fixed list of tested domain tools, with numbers and rules in code (<a href="/agents/">one design across my tools</a>). It is live in <a href="https://drthyang.github.io/materia-platform/" target="_blank" rel="noopener noreferrer">MATERIA</a>, <a href="https://drthyang.github.io/nebula3d/" target="_blank" rel="noopener noreferrer">NEBULA3D</a>, <a href="https://drthyang.github.io/rmc-toolkits/" target="_blank" rel="noopener noreferrer">RMCProfile Workbench</a> (beta) and <a href="https://drthyang.github.io/nexplan/" target="_blank" rel="noopener noreferrer">NEXPLAN</a> (MCP tools); Athanor tests agent-driven screening against non-LLM baselines. All of it is independent, personal open-source work.
+        The expert loop in scattering analysis — freeing parameters, judging residuals, grading a reduction — never got automated. I study how much of it LLM agents can help with when they act only through a fixed list of tested domain tools, with numbers and rules in code (<a href="/agents/">one design across my tools</a>). It is live in <a href="https://drthyang.com/materia-platform/" target="_blank" rel="noopener noreferrer">MATERIA</a>, <a href="https://drthyang.com/nebula3d/" target="_blank" rel="noopener noreferrer">NEBULA3D</a>, <a href="https://drthyang.com/rmc-toolkits/" target="_blank" rel="noopener noreferrer">RMCProfile Workbench</a> (beta) and <a href="https://drthyang.com/nexplan/" target="_blank" rel="noopener noreferrer">NEXPLAN</a> (MCP tools); Athanor tests agent-driven screening against non-LLM baselines. All of it is independent, personal open-source work.
       </p>
       <p class="project-outcome">
         <strong>Grounding principles:</strong> changes a person approves and can undo, local-first models, and evals from real failures — not demos.
@@ -299,7 +299,7 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
       <div class="project-header">
         <span class="project-title">From Static Ensembles to Lattice Dynamics</span>
         <div class="project-links-wrapper">
-          <a class="project-link" href="https://drthyang.github.io/rmc-phonon-dynamics/" target="_blank" rel="noopener noreferrer">Phonon App ▶</a>
+          <a class="project-link" href="https://drthyang.com/rmc-phonon-dynamics/" target="_blank" rel="noopener noreferrer">Phonon App ▶</a>
           <a class="project-link" href="https://github.com/drthyang/rmc-phonon-dynamics" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>

@@ -158,7 +158,7 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
       <div class="software-header">
         <span class="software-title">MATERIA Workbench</span>
         <div style="display: flex; gap: 8px;">
-          <a href="https://drthyang.github.io/materia-platform/" class="software-link" target="_blank" rel="noopener noreferrer">Web App</a>
+          <a href="https://drthyang.com/materia-platform/" class="software-link" target="_blank" rel="noopener noreferrer">Web App</a>
           <a href="https://github.com/drthyang/materia-platform" class="software-link" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
@@ -188,7 +188,7 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
       <div class="software-header">
         <span class="software-title">NeXus Viewer</span>
         <div style="display: flex; gap: 8px;">
-          <a href="https://drthyang.github.io/neutron-nexus-viewer/" class="software-link" target="_blank" rel="noopener noreferrer">Web App</a>
+          <a href="https://drthyang.com/neutron-nexus-viewer/" class="software-link" target="_blank" rel="noopener noreferrer">Web App</a>
           <a href="https://github.com/drthyang/neutron-nexus-viewer" class="software-link" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
@@ -217,7 +217,7 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
       <div class="software-header">
         <span class="software-title">NEBULA3D</span>
         <div style="display: flex; gap: 8px;">
-          <a href="https://drthyang.github.io/nebula3d/" class="software-link" target="_blank" rel="noopener noreferrer">Web App</a>
+          <a href="https://drthyang.com/nebula3d/" class="software-link" target="_blank" rel="noopener noreferrer">Web App</a>
           <a href="https://github.com/drthyang/nebula3d" class="software-link" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
@@ -247,7 +247,7 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
       <div class="software-header">
         <span class="software-title">RMCProfile Workbench</span>
         <div style="display: flex; gap: 8px;">
-          <a href="https://drthyang.github.io/rmc-toolkits/" class="software-link" target="_blank" rel="noopener noreferrer">Web App</a>
+          <a href="https://drthyang.com/rmc-toolkits/" class="software-link" target="_blank" rel="noopener noreferrer">Web App</a>
           <a href="https://github.com/drthyang/rmc-toolkits" class="software-link" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
@@ -274,7 +274,7 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
       <div class="software-header">
         <span class="software-title">RMC Phonon Dynamics</span>
         <div style="display: flex; gap: 8px;">
-          <a href="https://drthyang.github.io/rmc-phonon-dynamics/" class="software-link" target="_blank" rel="noopener noreferrer">Web App</a>
+          <a href="https://drthyang.com/rmc-phonon-dynamics/" class="software-link" target="_blank" rel="noopener noreferrer">Web App</a>
           <a href="https://github.com/drthyang/rmc-phonon-dynamics" class="software-link" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
@@ -303,7 +303,7 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
       <div class="software-header">
         <span class="software-title">NEXPLAN <span style="font-weight: 400; color: #888;">(work in progress)</span></span>
         <div style="display: flex; gap: 8px;">
-          <a href="https://drthyang.github.io/nexplan/" class="software-link" target="_blank" rel="noopener noreferrer">Web App</a>
+          <a href="https://drthyang.com/nexplan/" class="software-link" target="_blank" rel="noopener noreferrer">Web App</a>
           <a href="https://github.com/drthyang/nexplan" class="software-link" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>

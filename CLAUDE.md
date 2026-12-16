@@ -1,6 +1,6 @@
 # Personal Website — thyang-phys.github.io
 
-Jekyll + Minimal Mistakes (dark skin). Hosted on GitHub Pages at https://drthyang.github.io.
+Jekyll + Minimal Mistakes (dark skin). Hosted on GitHub Pages at https://drthyang.com.
 
 ## Tech stack
 - Jekyll with `remote_theme: mmistakes/minimal-mistakes`

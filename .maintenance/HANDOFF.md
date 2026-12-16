@@ -4,7 +4,7 @@
 - Repository: `drthyang/drthyang.github.io`
 - Local branch: `main`
 - Remote branch: `origin/main`
-- Public site: `https://drthyang.github.io`
+- Public site: `https://drthyang.com`
 - Framework: Jekyll with `remote_theme: mmistakes/minimal-mistakes`
 - Ruby version: pinned in `.ruby-version`
 
