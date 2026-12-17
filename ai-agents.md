@@ -19,14 +19,17 @@ excerpt: "One design for the AI agents in my scattering tools: a fixed list of t
 
   .ag-section-title {
     color: #ffffff;
-    font-size: 1.35rem;
-    font-weight: 700;
-    margin: 2.6rem 0 0.3rem;
+    font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    margin: 3.6rem 0 0.5rem;
   }
   .ag-section-sub {
-    color: #8fa8bd;
-    font-size: 0.95rem;
-    margin: 0 0 1.3rem;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0 0 1.6rem;
   }
 
   /* Design-pattern cards */
@@ -36,17 +39,16 @@ excerpt: "One design for the AI agents in my scattering tools: a fixed list of t
     gap: 1rem;
   }
   .ag-pattern {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-left: 3px solid rgba(79, 172, 254, 0.55);
-    border-radius: 6px;
-    padding: 1rem 1.1rem;
+    background: var(--tile);
+    border-radius: 22px;
+    padding: 1.6rem 1.7rem;
   }
   .ag-pattern h4 {
-    margin: 0 0 0.45rem;
+    margin: 0 0 0.55rem;
     color: #ffffff;
-    font-size: 0.98rem;
-    font-weight: 700;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
   .ag-pattern p {
     margin: 0;
@@ -61,12 +63,11 @@ excerpt: "One design for the AI agents in my scattering tools: a fixed list of t
   }
   .ag-figure img {
     width: 100%;
-    border: 1px solid #333;
-    border-radius: 8px;
+    border: 1px solid var(--hairline);
+    border-radius: 22px;
   }
   .ag-figure figcaption {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: #8fa8bd;
+    color: var(--muted);
     font-size: 0.85rem;
     line-height: 1.5;
     margin-top: 0.5rem;
@@ -79,35 +80,35 @@ excerpt: "One design for the AI agents in my scattering tools: a fixed list of t
     gap: 1.2rem;
   }
   .ag-tool {
-    border: 1px solid #333;
-    border-radius: 8px;
-    padding: 1.2rem 1.4rem;
+    background: var(--tile);
+    border-radius: 28px;
+    padding: 2rem;
     display: flex;
     flex-direction: column;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    transition: background 0.25s ease;
   }
   .ag-tool:hover {
-    transform: translateY(-2px);
-    border-color: #4facfe;
+    background: var(--tile-hover);
   }
   .ag-tool:last-child { grid-column: 1 / -1; }
   .ag-tool-head {
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 8px;
-    border-bottom: 1px solid #333;
-    padding-bottom: 0.5rem;
-    margin-bottom: 0.7rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 0.8rem;
+    margin-bottom: 0.9rem;
   }
   .ag-tool-name {
     color: #ffffff;
-    font-size: 1.1rem;
-    font-weight: 700;
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
   }
   .ag-tool-name span {
-    color: #888;
+    color: var(--muted);
+    letter-spacing: 0;
     font-weight: 400;
     font-size: 0.9rem;
   }
@@ -137,15 +138,28 @@ excerpt: "One design for the AI agents in my scattering tools: a fixed list of t
   .ag-tool-links {
     margin-top: auto;
     display: flex;
+    align-items: center;
     gap: 14px;
   }
   .ag-tool-links a {
     color: #4facfe;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     font-weight: 600;
     text-decoration: none;
   }
   .ag-tool-links a:hover { text-decoration: underline; }
+  /* Links that open a web app are filled pills, as on the homepage */
+  .ag-tool-links a[href^="https://drthyang.com/"] {
+    background: #4facfe;
+    color: #001427;
+    font-weight: 500;
+    border-radius: 980px;
+    padding: 0.4rem 1.05rem;
+  }
+  .ag-tool-links a[href^="https://drthyang.com/"]:hover {
+    background: #73bdff;
+    text-decoration: none;
+  }
 
   /* Case studies */
   .ag-case-grid {
@@ -154,10 +168,9 @@ excerpt: "One design for the AI agents in my scattering tools: a fixed list of t
     gap: 1.2rem;
   }
   .ag-case {
-    background: rgba(79, 172, 254, 0.04);
-    border: 1px solid rgba(79, 172, 254, 0.25);
-    border-radius: 8px;
-    padding: 1.2rem 1.4rem;
+    background: var(--tile);
+    border-radius: 22px;
+    padding: 1.6rem 1.7rem;
   }
   .ag-case-kicker {
     font-size: 0.8rem;
@@ -167,17 +180,20 @@ excerpt: "One design for the AI agents in my scattering tools: a fixed list of t
     margin-bottom: 0.3rem;
   }
   .ag-case h4 {
-    margin: 0 0 0.4rem;
-    color: #ffffff;
-    font-size: 1rem;
-    font-weight: 700;
-  }
-  .ag-case-stat {
-    font-family: 'SF Mono', Menlo, monospace;
-    color: #e2f1ff;
-    font-size: 1.15rem;
-    font-weight: 700;
     margin: 0 0 0.5rem;
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .ag-case .ag-case-stat {
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    margin: 0 0 0.6rem;
   }
   .ag-case:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .ag-case p {
@@ -189,11 +205,9 @@ excerpt: "One design for the AI agents in my scattering tools: a fixed list of t
 
   /* Limits */
   .ag-limits {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-left: 4px solid #4facfe;
-    border-radius: 6px;
-    padding: 1.1rem 1.4rem;
+    background: var(--tile);
+    border-radius: 22px;
+    padding: 1.6rem 1.8rem;
   }
   .ag-limits ul {
     margin: 0;
@@ -210,14 +224,15 @@ excerpt: "One design for the AI agents in my scattering tools: a fixed list of t
 
   /* Security: risk table */
   .ag-risk {
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
+    background: var(--tile);
+    border-radius: 22px;
+    padding: 0.4rem 0.6rem;
     overflow: hidden;
   }
   .ag-risk-row {
     display: grid;
     grid-template-columns: 1fr 1.35fr 1.1fr;
-    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    border-top: 1px solid var(--hairline);
   }
   .ag-risk-row:first-child { border-top: 0; }
   .ag-risk-row > div {
@@ -228,7 +243,7 @@ excerpt: "One design for the AI agents in my scattering tools: a fixed list of t
   }
   .ag-risk-row > div:first-child { color: #ffffff; font-weight: 600; }
   .ag-risk-head {
-    background: rgba(79, 172, 254, 0.07);
+    background: transparent;
   }
   .ag-risk-head > div,
   .ag-risk-head > div:first-child {
@@ -238,9 +253,9 @@ excerpt: "One design for the AI agents in my scattering tools: a fixed list of t
     letter-spacing: 0.03em;
   }
   .ag-risk-note {
-    color: #8fa8bd;
+    color: var(--muted);
     font-size: 0.85rem;
-    margin: 0.6rem 0 0;
+    margin: 0.8rem 0 0;
   }
 
   .ag-cta-row {
@@ -259,8 +274,11 @@ excerpt: "One design for the AI agents in my scattering tools: a fixed list of t
     .ag-tool-grid,
     .ag-case-grid { grid-template-columns: 1fr; }
     .ag-risk-head { display: none; }
+    .ag-risk-head + .ag-risk-row { border-top: 0; }
     .ag-risk-row { grid-template-columns: 1fr; padding: 0.5rem 0; }
     .ag-risk-row > div { padding: 0.25rem 1.1rem; }
+    .ag-tool, .ag-pattern, .ag-case, .ag-limits { padding: 1.4rem 1.5rem; }
+    .ag-tool { border-radius: 22px; }
     .ag-risk-row > div[data-label]::before {
       content: attr(data-label) ": ";
       color: #4facfe;

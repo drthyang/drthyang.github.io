@@ -158,11 +158,23 @@ h1, h2, h3, .page__title {
   border-radius: 980px;
   padding: 0.55em 1.3em;
 }
-.btn--primary {
+.btn--primary,
+.btn--primary:visited {
   background: #4facfe;
   color: #001427;
 }
 .btn--primary:hover {
   background: #73bdff;
+  color: #001427;
+}
+.btn--inverse,
+.btn--inverse:visited {
+  background: transparent;
+  color: #4facfe;
+  border: 1px solid rgba(79, 172, 254, 0.5);
+}
+.btn--inverse:hover {
+  background: #4facfe;
+  border-color: #4facfe;
   color: #001427;
 }
