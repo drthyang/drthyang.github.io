@@ -150,7 +150,7 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
 <div class="software-container">
 
   <p class="software-description" style="margin: 0 0 0.5rem 0; max-width: 920px;">
-    Browser-first research tools for crystal &amp; magnetic structure refinement, RMC analysis, neutron diffuse scattering, phonon dynamics, and experiment planning, several with AI agents that work through the tools&#39; own analyses (<a href="/agents/" style="color: #4facfe;">how the agents are built</a>). These projects emphasize local data privacy, interactive visualization, and deployable workflows that can run directly from GitHub Pages when the science allows it.
+    Browser-first research tools for crystal &amp; magnetic structure refinement, RMC analysis, neutron diffuse scattering, phonon dynamics, and experiment planning, several with AI agents that work through the tools&#39; own analyses (<a href="/agents/" style="color: #4facfe;">how the agents are built</a>). These projects emphasize local data privacy, interactive visualization, and deployable workflows that can run directly from GitHub Pages when the science allows it. See <a href="/ecosystem/" style="color: #4facfe;">how the tools connect</a>, from experiment to paper figure.
   </p>
 
   <div class="software-card">

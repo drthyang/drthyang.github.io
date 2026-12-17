@@ -11,6 +11,7 @@ The software projects listed here are independent, personal open-source work.
 - [Research](https://drthyang.com/research/): LLM agents for scattering analysis; topology and magnetism in kagome metals; local order beyond the average structure; lattice dynamics from RMC models
 - [AI Agents](https://drthyang.com/agents/): how the AI agents in these tools are built: a fixed list of tools on tested scientific cores, with numbers and guardrails in code
 - [Tools](https://drthyang.com/software/): the research software, with links to each web app and repository
+- [Tools ecosystem](https://drthyang.com/ecosystem/): how the tools pass data to each other, from experiment to paper figure
 - [Publications](https://drthyang.com/publications/): peer-reviewed papers and preprints, including first-author work in Nature Communications and JACS
 
 ## Tools
@@ -20,6 +21,7 @@ The software projects listed here are independent, personal open-source work.
 - [RMCProfile Workbench](https://drthyang.com/rmc-toolkits/): browser dashboard for reviewing RMCProfile refinements from a local run folder ([source](https://github.com/drthyang/rmc-toolkits))
 - [RMC Phonon Dynamics](https://drthyang.com/rmc-phonon-dynamics/): phonon band structures, modes, simulated neutron spectra and DOS from RMCProfile ensembles ([source](https://github.com/drthyang/rmc-phonon-dynamics))
 - [NeXus Viewer](https://drthyang.com/neutron-nexus-viewer/): quick looks at 3D neutron scattering volumes in the browser ([source](https://github.com/drthyang/neutron-nexus-viewer))
+- [MOTIF](https://drthyang.com/motif/): crystal-structure figures sized to a journal column, saved as editable SVG or PNG (beta) ([source](https://github.com/drthyang/motif))
 - [NEXPLAN](https://drthyang.com/nexplan/): neutron experiment planner for diffraction measurements (work in progress) ([source](https://github.com/drthyang/nexplan))
 
 ## Profiles

@@ -31,6 +31,7 @@ Jekyll + Minimal Mistakes (dark skin). Hosted on GitHub Pages at https://drthyan
 | `about.md` | Bio, skills, education |
 | `research.md` | Research project cards (splash layout with header image) |
 | `software.md` | Software package cards (splash layout with header image) |
+| `ecosystem.html` | Tools ecosystem: scroll walkthrough of how the tools connect (splash layout; page CSS scoped to `.eco`; script in `assets/js/ecosystem.js`) |
 | `publications.md` | Publication list rendered from `_data/publications.yml` |
 | `learning-notes.md` | Notes/projects page (currently has placeholder content) |
 | `blog/index.md` | Blog index, posts live in `_posts/` |

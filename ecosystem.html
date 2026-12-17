@@ -1,0 +1,263 @@
+---
+layout: splash
+title: "Tools ecosystem"
+permalink: /ecosystem/
+classes: eco-body
+author_profile: false
+description: "How Tsung-Han Yang's browser tools for scattering data pass data to each other, from experiment to paper figure."
+---
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
+<style>
+/* Page-only styles. Everything is scoped to .eco; the theme's masthead and footer keep their own look. */
+body.eco-body{background:#000}
+body.eco-body #main{max-width:none;margin:0;padding:0}
+body.eco-body .masthead{background:#000;border-bottom:1px solid rgba(255,255,255,.1)}
+body.eco-body .greedy-nav{background:#000}
+body.eco-body .page__footer{background:#161617;margin-top:0;border-top:0}
+.eco h1,.eco h2,.eco h3{margin:0;padding:0;border:0}
+.eco p,.eco ul,.eco ol,.eco dl,.eco dd,.eco figure{margin:0;padding:0}
+.eco li{margin:0}
+.eco figure{display:block}
+.eco figcaption{font-family:inherit;margin-bottom:0}
+.eco dt{font-weight:400}
+.eco a{text-decoration:none}
+.eco>section{position:relative;z-index:1}
+.eco .note{position:relative;z-index:1;max-width:calc(var(--w) + 2 * var(--pad));margin:clamp(96px,10vw,144px) auto 0;padding:0 var(--pad) 48px;font-size:14px;color:var(--grey)}
+.eco{color-scheme:dark;--bg:#000;--ink:#f5f5f7;--grey:#86868b;--body:#b0b0b0;--soft:#d2d2d7;--acc:#4facfe;--tile:#161617;--hair:rgba(255,255,255,.14);
+ --disp:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter Tight",Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+ --text:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+ --w:1260px;--pad:max(22px,4vw)}
+.eco *{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+.eco{margin:0;color:var(--body);font:17px/1.47 var(--text);letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.eco a{color:var(--acc)}
+.eco a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.eco #waves{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.eco h1,.eco h2,.eco h3{font-family:var(--disp);color:var(--ink);margin:0;font-weight:600}
+.eco .wrap{max-width:calc(var(--w) + 2 * var(--pad));margin:0 auto;padding-inline:var(--pad)}
+.eco .scroll{overflow-x:auto}
+.eco .lnav{position:sticky;top:10px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(1026px,calc(100% - 20px));height:54px;margin:8px auto 0;padding:0 10px 0 20px;background:rgba(22,22,23,.94);border:1px solid rgba(255,255,255,.1);border-radius:16px}
+.eco .lnav-t{margin:0;font:600 19px/1.2 var(--disp);letter-spacing:.012em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eco .lnav nav{display:flex;align-items:center;gap:8px;flex:none}
+.eco .pill{display:flex;align-items:center;min-height:44px;text-decoration:none}
+.eco .pill span{display:block;padding:5px 12px;border-radius:980px;font-size:13px;line-height:1.35;background:var(--acc);color:#001427;border:1px solid var(--acc);transition:background .2s,border-color .2s}
+.eco .pill:hover span{background:#73bdff;border-color:#73bdff}
+.eco .pill.ghost span{background:transparent;color:var(--ink);border-color:#6e6e73}
+.eco .pill.ghost:hover span{background:rgba(255,255,255,.08);border-color:#a1a1a6}
+.eco .eyebrow{margin:0 0 14px;font:600 21px/1.19 var(--text);letter-spacing:.011em;color:var(--grey)}
+.eco h1{font-size:clamp(48px,6.7vw,96px);line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+.eco h2{font-size:clamp(36px,3.9vw,56px);line-height:1.07;letter-spacing:-.005em;text-wrap:balance}
+.eco .copy{margin:20px 0 0;font:600 clamp(19px,1.8vw,21px)/1.381 var(--text);letter-spacing:.011em;color:var(--grey);text-wrap:pretty}
+.eco .copy b{color:var(--ink);font-weight:600}
+.eco .links{display:flex;flex-wrap:wrap;gap:0 30px;margin:18px 0 0}
+.eco .links a{display:inline-flex;align-items:center;min-height:44px;font-size:17px;text-decoration:none}
+.eco .links a:hover{text-decoration:underline;text-underline-offset:.2em}
+.eco .links a span{white-space:pre}
+.eco .eb{margin:0 0 8px;font-size:14px;line-height:1.3;font-weight:600;letter-spacing:-.005em;color:var(--grey)}
+.eco .hero{position:relative;min-height:calc(100svh - 170px);display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(72px,15vh,160px) 0 clamp(40px,7vh,72px)}
+.eco .hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(56% 34% at 50% 70%,rgba(79,172,254,.12),transparent 72%)}
+.eco .lift{will-change:transform}
+.eco .hero>.wrap:last-child{width:100%;margin-top:auto;padding-top:56px}
+.eco .hero .lift{text-shadow:0 0 24px #000,0 0 6px #000}
+.eco .hero .btn{text-shadow:none}
+.eco .hero .copy{max-width:840px;margin:28px auto 0}
+.eco .cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 34px;margin:38px 0 0}
+.eco .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 21px;border-radius:980px;background:var(--acc);color:#001427;font-size:17px;font-weight:400;text-decoration:none;transition:background .25s}
+.eco .btn:hover{background:#73bdff}
+.eco .cta .tl{display:inline-flex;align-items:center;min-height:44px;font-size:17px;text-decoration:none}
+.eco .cta .tl:hover{text-decoration:underline;text-underline-offset:.2em}
+.eco .stats{list-style:none;width:min(1050px,100%);margin:auto auto 0;padding:40px 0 0;border-top:1px solid var(--hair);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px}
+.eco .stats b{display:block;font:600 clamp(32px,3vw,40px)/1.1 var(--disp);letter-spacing:0;color:var(--ink)}
+.eco .stats span{display:block;margin-top:4px;font-size:14px;line-height:1.3;color:var(--grey)}
+.eco .sec{padding-top:clamp(96px,10vw,144px)}
+.eco .head{display:grid;grid-template-columns:minmax(0,840px) auto;justify-content:space-between;column-gap:40px;align-items:end}
+.eco .head h2,.eco .head .copy{grid-column:1}
+.eco .head .links{grid-column:2;grid-row:1;margin:0}
+.eco .story{display:grid;grid-template-columns:minmax(0,1fr);margin-top:24px}
+.eco .stage{display:none}
+.eco .step{padding-block:52px}
+.eco .step figure{margin:0 0 30px}
+.eco figcaption{font-size:14px;line-height:1.4;color:var(--grey);margin-top:14px}
+.eco .txt{text-shadow:0 0 18px #000,0 0 4px #000}
+.eco .lab{margin:0 0 10px;font-size:17px;font-weight:600;color:var(--acc)}
+.eco .txt h3{font-size:clamp(30px,3.2vw,40px);line-height:1.1;letter-spacing:0;text-wrap:balance}
+.eco .txt .body{margin:18px 0 0;font:600 clamp(19px,1.6vw,21px)/1.381 var(--text);letter-spacing:.011em;color:var(--grey)}
+.eco .txt .body b{color:var(--ink);font-weight:600}
+.eco .io{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;margin:30px 0 0;padding-top:22px;border-top:1px solid var(--hair)}
+.eco .io dt{font-size:14px;color:var(--grey);margin-bottom:4px}
+.eco .io dd{margin:0;font-size:17px;line-height:1.4;color:var(--soft)}
+.eco .txt .links{margin-top:20px}
+.eco .txt .links a{text-shadow:none}
+.eco .dotbox{position:relative;border-radius:28px;overflow:hidden;background:radial-gradient(110% 90% at 50% 40%,#16181d,#0a0a0c 74%)}
+.eco .dotbox canvas{display:block;width:100%;aspect-ratio:16/10}
+.eco .lbls{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s}
+.eco .lbls.on{opacity:1}
+.eco .lbls span{position:absolute;transform:translate(-50%,-50%);font-size:13px;line-height:1.2;color:var(--grey);white-space:nowrap}
+.eco .lbls span.l{transform:translate(0,-50%)}
+.eco .panel{background:var(--tile);border-radius:28px;padding:clamp(14px,2.4vw,32px)}
+.eco .art{display:block;width:100%;height:auto}
+@media (max-width:899px){.eco .art.map{min-width:680px}}
+.eco .art text{font-family:var(--text)}
+.eco .sn{fill:#f5f5f7;font-size:21px;font-weight:600}
+.eco .ss,.eco .lm{fill:#86868b;font-size:19px}
+.eco .la{fill:#001427;font-size:19px;font-weight:600}
+.eco .ln{font-size:20px;font-weight:600}
+.eco .rail{list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;position:relative}
+.eco .rail:before{content:"";position:absolute;left:4px;right:4px;top:4px;height:1px;background:var(--hair)}
+.eco .rail:after{content:"";position:absolute;left:4px;top:3px;height:3px;border-radius:3px;width:calc((100% - 8px) * var(--p,0));background:var(--acc);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.eco .rail li{position:relative;padding-top:20px;font-size:14px;color:var(--grey);transition:color .5s}
+.eco .rail li:before{content:"";position:absolute;top:0;left:0;width:9px;height:9px;border-radius:50%;background:#000;border:1px solid #48484d;transition:background .5s,border-color .5s,box-shadow .5s}
+.eco .rail li:last-child{text-align:right}
+.eco .rail li:last-child:before{left:auto;right:0}
+.eco .rail li.past{color:var(--soft)}
+.eco .rail li.past:before{background:var(--acc);border-color:var(--acc)}
+.eco .rail li.on{color:var(--ink);font-weight:600}
+.eco .rail li.on:before{background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 5px rgba(79,172,254,.25)}
+@media (min-width:900px){.js .eco .story{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(48px,5vw,88px);margin-top:0}
+.js .eco .stage{display:flex;flex-direction:column;justify-content:center;gap:28px;position:sticky;top:64px;align-self:start;height:calc(100svh - 64px);padding-block:24px}
+.js .eco .step figure{display:none}
+.js .eco .step{min-height:100svh;display:flex;align-items:center;padding-block:0}
+.js .eco .step:last-child{min-height:120svh}
+.eco .frames{display:grid}
+.eco .frames figure{grid-area:1/1;margin:0;opacity:0;transform:translateY(24px) scale(.98);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.eco .frames figure.on{opacity:1;transform:none;pointer-events:auto}}
+.eco .bento{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.eco .tile{position:relative;display:flex;flex-direction:column;background:var(--tile);border-radius:28px;padding:40px;overflow:hidden}
+.eco .tile h3{font-size:28px;line-height:1.14;letter-spacing:.004em}
+.eco .tile>p:not(.eb):not(.links){margin:12px 0 0;font-size:17px;line-height:1.47;color:var(--body)}
+.eco .agents .tile{grid-column:span 2}
+.eco .agents .tile:nth-child(-n+2){grid-column:span 3}
+.eco .agents .tile:nth-child(-n+2) h3{font-size:32px;line-height:1.125}
+.eco .tools .tile{grid-column:span 2}
+.eco .tools .tile:nth-child(-n+2),.eco .tools .tile:nth-child(n+6){grid-column:span 3}
+.eco .tool .links{margin:10px 0 28px}
+.eco .thumb{margin:auto -40px -32px}
+.eco .thumb canvas{display:block;width:min(100%,460px);margin:0 auto;aspect-ratio:16/10;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.eco .tool:hover .thumb canvas{transform:scale(1.03)}
+.eco .beyond{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px 48px}
+.eco .beyond:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(79,172,254,.3) 1px,transparent 1.6px) 0 0/18px 18px;-webkit-mask:linear-gradient(90deg,transparent 45%,#000);mask:linear-gradient(90deg,transparent 45%,#000);pointer-events:none}
+.eco .beyond>*{position:relative}
+.eco .beyond p:not(.eb):not(.links){margin:12px 0 0;max-width:38em;font-size:17px;color:var(--body)}
+.eco .beyond .links{margin:0}
+.eco .shared{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 32px}
+.eco .shared li{padding-top:28px;border-top:1px solid var(--hair)}
+.eco .shared b{display:block;font:600 clamp(26px,2.4vw,32px)/1.12 var(--disp);letter-spacing:0;color:var(--ink)}
+.eco .shared p:not(.eb){margin:8px 0 0;font-size:14px;line-height:1.43;color:var(--grey)}
+@media (max-width:1068px){.eco .tile{padding:32px}
+.eco .thumb{margin:auto -32px -24px}}
+@media (max-width:899px){.eco .shared{grid-template-columns:repeat(2,minmax(0,1fr))}
+.eco .bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.eco .bento .tile:nth-child(n){grid-column:auto}
+.eco .bento .tile:nth-child(1){grid-column:1/-1}
+.eco .agents .tile:nth-child(-n+2) h3{font-size:28px}}
+@media (max-width:833px){.eco .head{grid-template-columns:minmax(0,1fr)}
+.eco .head .links{grid-column:1;grid-row:auto;margin-top:12px}}
+@media (max-width:480px){.eco .pill.ghost{display:none}
+.eco .lnav-t{font-size:17px}}
+@media (max-width:640px){.eco .stats{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:32px}
+.eco .bento{grid-template-columns:minmax(0,1fr)}
+.eco .tile{padding:28px;border-radius:22px}
+.eco .thumb{margin:auto -28px -20px}
+.eco .tile h3,.eco .agents .tile:nth-child(-n+2) h3{font-size:24px}
+.eco .shared{grid-template-columns:minmax(0,1fr);gap:32px}
+.eco .io{grid-template-columns:minmax(0,1fr)}
+.eco .beyond{grid-template-columns:minmax(0,1fr)}
+.eco .dotbox,.eco .panel{border-radius:20px}}
+@media (prefers-reduced-motion:reduce){.eco *{transition:none !important}}
+</style>
+
+<div class="eco">
+<canvas id="waves" aria-hidden="true"></canvas>
+<div class="lnav"><p class="lnav-t">Tools ecosystem</p>
+<nav aria-label="On this page"><a class="pill ghost" href="#follow"><span>Walkthrough</span></a><a class="pill" href="#tools"><span>All tools</span></a></nav></div>
+<section class="hero" data-wave="hero">
+<div class="wrap lift">
+<p class="eyebrow">Tools ecosystem</p>
+<h1>From experiment to paper figure.</h1>
+<p class="copy">Seven browser tools for a scattering study, <b>passing data from one to the next.</b></p>
+<p class="cta"><a class="btn" href="#follow">Follow an experiment</a><a class="tl" href="#tools">See all tools<span aria-hidden="true">&nbsp;›</span></a></p>
+</div>
+<div class="wrap"><ul class="stats"><li><b>7</b><span>browser tools</span></li><li><b>2</b><span>kinds of experiment</span></li><li><b>4</b><span>in-app AI agents</span></li><li><b>2</b><span>MCP servers</span></li></ul></div>
+</section>
+
+<section class="sec" id="follow">
+<div class="wrap">
+<div class="head"><h2>Follow an experiment.</h2>
+<p class="copy">As you scroll, the dots <b>redraw the data</b> each tool works with.</p></div>
+<div class="story">
+<div class="stage" aria-hidden="true"><ol class="rail"><li>Experiment</li><li>Look</li><li>Refine</li><li>Local order</li><li>Interpret</li><li>Figures</li></ol>
+<div class="frames">
+<figure id="dotfig" class="on"><div class="dotbox" role="img" aria-label=""><canvas id="morph"></canvas><div class="lbls" data-i="0"><span style="left:26.0%;top:92.0%">Single-crystal slice</span><span style="left:75.5%;top:92.0%">Powder pattern</span></div><div class="lbls" data-i="1"><span style="left:75.0%;top:6.4%">300 K, diffuse</span><span style="left:25.0%;top:94.7%">10 K, sharp peaks</span></div><div class="lbls" data-i="2"><span class="l" style="left:8.0%;top:7.4%">Observed and calculated</span><span class="l" style="left:8.0%;top:79.4%">Difference</span></div><div class="lbls" data-i="3"></div><div class="lbls" data-i="4"></div><div class="lbls" data-i="5"></div><div class="lbls" data-i="6"><span style="left:50.0%;top:96.3%">8.9 cm, one journal column</span></div></div><figcaption id="cap"></figcaption></figure>
+<figure id="mapfig"><div class="panel scroll"><svg class="art map" viewBox="8 34 920 470" role="img" aria-label="Map of the tools. It starts from two kinds of experiment, single crystal and powder. The single-crystal route runs through NeXus Viewer to NEBULA3D, one click apart, and NEBULA3D passes diffuse data to RMCProfile. The powder route runs through MATERIA, which passes a refined CIF to RMCProfile. RMCProfile feeds RMCProfile Workbench and RMC Phonon Dynamics. MATERIA opens structures in MOTIF, and RMCProfile passes .rmc6f files to MOTIF. PROFILE is not connected yet."><defs><linearGradient id="mix" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f5f5f7"/><stop offset="1" stop-color="#4facfe"/></linearGradient></defs><path d="M350 312 V404 Q350 420 366 420 H654" stroke="#9fd0ff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M670 216 V404" stroke="#9fd0ff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 100 H570 L670 200" stroke="#4facfe" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 300 H570 L670 200" stroke="#f5f5f7" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M686 200 H810 L890 120 H905 M810 200 L890 280 H905" stroke="url(#mix)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="190" y="86" text-anchor="middle" class="lm">.nxs</text><text x="200" y="286" text-anchor="middle" class="lm">patterns</text><text x="470" y="286" text-anchor="middle" class="lm">refined CIF</text><text x="622" y="140" text-anchor="start" class="lm">diffuse data</text><text x="654" y="330" text-anchor="end" class="lm">.rmc6f</text><rect x="374.0" y="83" width="112" height="34" rx="17" fill="#4facfe"/><text x="430" y="106.5" text-anchor="middle" class="la">one click</text><rect x="432.0" y="403" width="160" height="34" rx="17" fill="#9fd0ff"/><text x="512" y="426.5" text-anchor="middle" class="la">Open in MOTIF</text><text x="24" y="66" text-anchor="start" class="ln" fill="#4facfe">Single crystal</text><text x="24" y="266" text-anchor="start" class="ln" fill="#f5f5f7">Powder</text><text x="24" y="426" text-anchor="start" class="ln" fill="#9fd0ff">Figures</text><rect x="29" y="89" width="22" height="22" rx="5" fill="#161617" stroke="#4facfe" stroke-width="4"/><rect x="29" y="289" width="22" height="22" rx="5" fill="#161617" stroke="#f5f5f7" stroke-width="4"/><circle cx="340" cy="100" r="11" fill="#161617" stroke="#4facfe" stroke-width="4"/><circle cx="520" cy="100" r="11" fill="#161617" stroke="#4facfe" stroke-width="4"/><circle cx="350" cy="300" r="11" fill="#161617" stroke="#f5f5f7" stroke-width="4"/><rect x="654" y="184" width="32" height="32" rx="5" fill="#161617" stroke="#f5f5f7" stroke-width="4"/><circle cx="670" cy="200" r="5" fill="#f5f5f7"/><circle cx="905" cy="120" r="11" fill="#161617" stroke="#4facfe" stroke-width="4"/><circle cx="905" cy="280" r="11" fill="#161617" stroke="#4facfe" stroke-width="4"/><circle cx="670" cy="420" r="11" fill="#161617" stroke="#9fd0ff" stroke-width="4"/><circle cx="840" cy="420" r="11" fill="#161617" stroke="#9fd0ff" stroke-width="4" stroke-dasharray="3 4"/><text x="24" y="140" text-anchor="start" class="ss">Experiment</text><text x="24" y="340" text-anchor="start" class="ss">Experiment</text><text x="340" y="140" text-anchor="middle" class="sn">NeXus Viewer</text><text x="520" y="140" text-anchor="middle" class="sn">NEBULA3D</text><text x="350" y="272" text-anchor="middle" class="sn">MATERIA</text><text x="690" y="186" text-anchor="start" class="sn">RMCProfile</text><text x="690" y="228" text-anchor="start" class="ss">outside code</text><text x="917" y="92" text-anchor="end" class="sn">RMCProfile Workbench</text><text x="917" y="320" text-anchor="end" class="sn">RMC Phonon Dynamics</text><text x="670" y="462" text-anchor="middle" class="sn">MOTIF</text><text x="840" y="462" text-anchor="middle" class="sn">PROFILE</text><text x="840" y="486" text-anchor="middle" class="ss">details to confirm</text></svg></div><figcaption>Circles are the seven tools; squares are experiments and outside code. Tags mark one-click hand-offs.</figcaption></figure>
+</div></div>
+<div class="steps">
+<article class="step" data-stage="0" data-wave="measure">
+<figure style="--glow:#4facfe"><div class="dotbox" role="img" aria-label="A single-crystal slice and a powder pattern"><canvas data-shape="0" aria-hidden="true"></canvas><div class="lbls on" data-i="0"><span style="left:26.0%;top:92.0%">Single-crystal slice</span><span style="left:75.5%;top:92.0%">Powder pattern</span></div></div><figcaption>A single-crystal slice and a powder pattern</figcaption></figure>
+<div class="txt"><p class="lab">Experiment</p><h3>Two kinds of experiment.</h3><p class="body"><b>Single-crystal diffuse scattering,</b> or <b>powder and total scattering.</b> Each starts its own route.</p><dl class="io"><div><dt>Gives</dt><dd>3D volumes, powder patterns and G(r)</dd></div></dl></div>
+</article>
+<article class="step" data-stage="1" data-wave="look">
+<figure style="--glow:#b04bd6"><div class="dotbox" role="img" aria-label="Diffuse at 300 K, superlattice peaks at 10 K"><canvas data-shape="1" aria-hidden="true"></canvas><div class="lbls on" data-i="1"><span style="left:75.0%;top:6.4%">300 K, diffuse</span><span style="left:25.0%;top:94.7%">10 K, sharp peaks</span></div></div><figcaption>Diffuse at 300 K, superlattice peaks at 10 K</figcaption></figure>
+<div class="txt"><p class="lab">Look · NeXus Viewer</p><h3>A first look at the volume.</h3><p class="body">Slice, symmetrize and mask a 3D volume, <b>right in the browser.</b></p><dl class="io"><div><dt>Takes</dt><dd>NeXus volumes</dd></div><div><dt>Gives</dt><dd>A symmetrized, masked volume, one click from NEBULA3D</dd></div></dl><p class="links"><a href="https://drthyang.com/neutron-nexus-viewer/">Open NeXus Viewer<span aria-hidden="true"> ›</span></a><a href="https://github.com/drthyang/neutron-nexus-viewer">GitHub<span aria-hidden="true"> ›</span></a></p></div>
+</article>
+<article class="step" data-stage="2" data-wave="refine">
+<figure style="--glow:#4f7bff"><div class="dotbox" role="img" aria-label="A Rietveld fit and its difference curve"><canvas data-shape="2" aria-hidden="true"></canvas><div class="lbls on" data-i="2"><span class="l" style="left:8.0%;top:7.4%">Observed and calculated</span><span class="l" style="left:8.0%;top:79.4%">Difference</span></div></div><figcaption>A Rietveld fit and its difference curve</figcaption></figure>
+<div class="txt"><p class="lab">Refine · MATERIA</p><h3>Refine the average structure.</h3><p class="body">Nuclear and magnetic structures from powder, single-crystal or PDF data, <b>with uncertainties.</b></p><dl class="io"><div><dt>Takes</dt><dd>Powder, single-crystal, G(r)</dd></div><div><dt>Gives</dt><dd>A refined CIF or mCIF</dd></div></dl><p class="links"><a href="https://drthyang.com/materia-platform/">Open MATERIA<span aria-hidden="true"> ›</span></a><a href="https://github.com/drthyang/materia-platform">GitHub<span aria-hidden="true"> ›</span></a></p></div>
+</article>
+<article class="step" data-stage="3" data-wave="local">
+<figure style="--glow:#6f8cff"><div class="dotbox" role="img" aria-label="3D-ΔPDF: blue where atom pairs are more likely than average, red where less"><canvas data-shape="3" aria-hidden="true"></canvas><div class="lbls on" data-i="3"></div></div><figcaption>3D-ΔPDF: blue where atom pairs are more likely than average, red where less</figcaption></figure>
+<div class="txt"><p class="lab">Local order · NEBULA3D and RMCProfile</p><h3>See what the average hides.</h3><p class="body">NEBULA3D computes the <b>3D-ΔPDF</b>: where local order departs from the average. RMCProfile fits <b>a big-box atomistic model</b> to the scattering data.</p><dl class="io"><div><dt>Takes</dt><dd>Volumes and the refined CIF</dd></div><div><dt>Gives</dt><dd>3D-ΔPDF maps and an RMC model</dd></div></dl><p class="links"><a href="https://drthyang.com/nebula3d/">Open NEBULA3D<span aria-hidden="true"> ›</span></a><a href="https://github.com/drthyang/nebula3d">GitHub<span aria-hidden="true"> ›</span></a></p></div>
+</article>
+<article class="step" data-stage="4" data-wave="workbench">
+<figure style="--glow:#2ec4a6"><div class="dotbox" role="img" aria-label="Displacement directions of one site, on a sphere"><canvas data-shape="4" aria-hidden="true"></canvas><div class="lbls on" data-i="4"></div></div><figcaption>Displacement directions of one site, on a sphere</figcaption></figure>
+<div class="txt"><p class="lab">Interpret · RMCProfile Workbench</p><h3>Read the model, not just the fit.</h3><p class="body">Fit checks, bond angles and <b>displacement directions</b>, live while RMCProfile runs.</p><dl class="io"><div><dt>Takes</dt><dd>An RMCProfile run folder</dd></div><div><dt>Gives</dt><dd>Plots, ellipsoids and a CIF</dd></div></dl><p class="links"><a href="https://drthyang.com/rmc-toolkits/">Open the Workbench<span aria-hidden="true"> ›</span></a><a href="https://github.com/drthyang/rmc-toolkits">GitHub<span aria-hidden="true"> ›</span></a></p></div>
+</article>
+<article class="step" data-stage="4" data-wave="phonon">
+<figure style="--glow:#f08a24"><div class="dotbox" role="img" aria-label="A phonon travelling through the lattice"><canvas data-shape="5" aria-hidden="true"></canvas><div class="lbls on" data-i="5"></div></div><figcaption>A phonon travelling through the lattice</figcaption></figure>
+<div class="txt"><p class="lab">Interpret · RMC Phonon Dynamics</p><h3>From a static model to lattice dynamics.</h3><p class="body"><b>Phonon bands and simulated inelastic neutron scattering</b> from the RMC configurations, on your GPU.</p><dl class="io"><div><dt>Takes</dt><dd>.rmc6f ensembles</dd></div><div><dt>Gives</dt><dd>Bands, modes and S(Q,E)</dd></div></dl><p class="links"><a href="https://drthyang.com/rmc-phonon-dynamics/">Open RMC Phonon Dynamics<span aria-hidden="true"> ›</span></a><a href="https://github.com/drthyang/rmc-phonon-dynamics">GitHub<span aria-hidden="true"> ›</span></a></p></div>
+</article>
+<article class="step" data-stage="5" data-wave="figures">
+<figure style="--glow:#9b7be0"><div class="dotbox" role="img" aria-label="Corner-sharing octahedra at one-column width"><canvas data-shape="6" aria-hidden="true"></canvas><div class="lbls on" data-i="6"><span style="left:50.0%;top:96.3%">8.9 cm, one journal column</span></div></div><figcaption>Corner-sharing octahedra at one-column width</figcaption></figure>
+<div class="txt"><p class="lab">Figures · MOTIF and PROFILE</p><h3>Into the paper.</h3><p class="body">Structure figures <b>sized to the journal column</b>, saved as editable SVG.</p><dl class="io"><div><dt>Takes</dt><dd>CIF, mCIF, .rmc6f, POSCAR</dd></div><div><dt>Gives</dt><dd>SVG or PNG</dd></div></dl><p class="links"><a href="https://drthyang.com/motif/">Open MOTIF<span aria-hidden="true"> ›</span></a><a href="https://github.com/drthyang/motif">GitHub<span aria-hidden="true"> ›</span></a></p></div>
+</article>
+<article class="step" data-stage="6" data-wave="all">
+<figure style="--glow:#4facfe"><div class="panel scroll"><svg class="art map" viewBox="8 34 920 470" role="img" aria-label="Map of the tools. It starts from two kinds of experiment, single crystal and powder. The single-crystal route runs through NeXus Viewer to NEBULA3D, one click apart, and NEBULA3D passes diffuse data to RMCProfile. The powder route runs through MATERIA, which passes a refined CIF to RMCProfile. RMCProfile feeds RMCProfile Workbench and RMC Phonon Dynamics. MATERIA opens structures in MOTIF, and RMCProfile passes .rmc6f files to MOTIF. PROFILE is not connected yet."><defs><linearGradient id="mixb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f5f5f7"/><stop offset="1" stop-color="#4facfe"/></linearGradient></defs><path d="M350 312 V404 Q350 420 366 420 H654" stroke="#9fd0ff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M670 216 V404" stroke="#9fd0ff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 100 H570 L670 200" stroke="#4facfe" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 300 H570 L670 200" stroke="#f5f5f7" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M686 200 H810 L890 120 H905 M810 200 L890 280 H905" stroke="url(#mixb)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="190" y="86" text-anchor="middle" class="lm">.nxs</text><text x="200" y="286" text-anchor="middle" class="lm">patterns</text><text x="470" y="286" text-anchor="middle" class="lm">refined CIF</text><text x="622" y="140" text-anchor="start" class="lm">diffuse data</text><text x="654" y="330" text-anchor="end" class="lm">.rmc6f</text><rect x="374.0" y="83" width="112" height="34" rx="17" fill="#4facfe"/><text x="430" y="106.5" text-anchor="middle" class="la">one click</text><rect x="432.0" y="403" width="160" height="34" rx="17" fill="#9fd0ff"/><text x="512" y="426.5" text-anchor="middle" class="la">Open in MOTIF</text><text x="24" y="66" text-anchor="start" class="ln" fill="#4facfe">Single crystal</text><text x="24" y="266" text-anchor="start" class="ln" fill="#f5f5f7">Powder</text><text x="24" y="426" text-anchor="start" class="ln" fill="#9fd0ff">Figures</text><rect x="29" y="89" width="22" height="22" rx="5" fill="#161617" stroke="#4facfe" stroke-width="4"/><rect x="29" y="289" width="22" height="22" rx="5" fill="#161617" stroke="#f5f5f7" stroke-width="4"/><circle cx="340" cy="100" r="11" fill="#161617" stroke="#4facfe" stroke-width="4"/><circle cx="520" cy="100" r="11" fill="#161617" stroke="#4facfe" stroke-width="4"/><circle cx="350" cy="300" r="11" fill="#161617" stroke="#f5f5f7" stroke-width="4"/><rect x="654" y="184" width="32" height="32" rx="5" fill="#161617" stroke="#f5f5f7" stroke-width="4"/><circle cx="670" cy="200" r="5" fill="#f5f5f7"/><circle cx="905" cy="120" r="11" fill="#161617" stroke="#4facfe" stroke-width="4"/><circle cx="905" cy="280" r="11" fill="#161617" stroke="#4facfe" stroke-width="4"/><circle cx="670" cy="420" r="11" fill="#161617" stroke="#9fd0ff" stroke-width="4"/><circle cx="840" cy="420" r="11" fill="#161617" stroke="#9fd0ff" stroke-width="4" stroke-dasharray="3 4"/><text x="24" y="140" text-anchor="start" class="ss">Experiment</text><text x="24" y="340" text-anchor="start" class="ss">Experiment</text><text x="340" y="140" text-anchor="middle" class="sn">NeXus Viewer</text><text x="520" y="140" text-anchor="middle" class="sn">NEBULA3D</text><text x="350" y="272" text-anchor="middle" class="sn">MATERIA</text><text x="690" y="186" text-anchor="start" class="sn">RMCProfile</text><text x="690" y="228" text-anchor="start" class="ss">outside code</text><text x="917" y="92" text-anchor="end" class="sn">RMCProfile Workbench</text><text x="917" y="320" text-anchor="end" class="sn">RMC Phonon Dynamics</text><text x="670" y="462" text-anchor="middle" class="sn">MOTIF</text><text x="840" y="462" text-anchor="middle" class="sn">PROFILE</text><text x="840" y="486" text-anchor="middle" class="ss">details to confirm</text></svg></div><figcaption>Circles are the seven tools; squares are experiments and outside code. Tags mark one-click hand-offs.</figcaption></figure>
+<div class="txt"><p class="lab">All together</p><h3>How the seven tools connect.</h3><p class="body">Each tool reads what the last one writes, <b>in standard files.</b></p></div>
+</article>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="agents" data-wave="calm">
+<div class="wrap">
+<div class="head"><h2>AI agents that use the tools' own code.</h2>
+<p class="copy">Four in-app agents and two MCP servers. <b>The numbers come from tested code,</b> not from the model.</p>
+<p class="links"><a href="/agents/">How the agents are built<span aria-hidden="true"> ›</span></a></p></div>
+<ul class="bento agents"><li class="tile"><p class="eb">In-app agent · MCP server</p><h3>MATERIA Copilot</h3><p>Runs the fit through the page's controls. You approve each change.</p></li><li class="tile"><p class="eb">In-app agent</p><h3>NEBULA Pilot</h3><p>Grades each reduction step and tunes it within set limits.</p></li><li class="tile"><p class="eb">In-app agent · beta</p><h3>Workbench AI Copilot</h3><p>Answers questions with the Workbench's own analyses.</p></li><li class="tile"><p class="eb">In-app agent</p><h3>MOTIF assistant</h3><p>Sets up a figure from a plain request.</p></li><li class="tile"><p class="eb">MCP server · 10 tools</p><h3>NeXus Viewer</h3><p>Slices and symmetry checks for any MCP client.</p></li></ul>
+</div>
+</section>
+
+<section class="sec" id="shared" data-wave="refine">
+<div class="wrap">
+<div class="head"><h2>What every tool shares.</h2></div>
+<ul class="shared"><li><p class="eb">Runs in the browser</p><b>Nothing to install</b><p>Opens from a link.</p></li><li><p class="eb">Data stays local</p><b>Nothing uploaded</b><p>Files are read in place.</p></li><li><p class="eb">Tested cores</p><b>2,570+ tests</b><p>In MATERIA and NEBULA3D. MATERIA is checked against GSAS-II and PDFfit2.</p></li><li><p class="eb">Standard files</p><b>CIF to .rmc6f</b><p>Each tool reads the last one's output.</p></li></ul>
+</div>
+</section>
+
+<section class="sec" id="tools" data-wave="calm">
+<div class="wrap">
+<div class="head"><h2>The tools.</h2>
+<p class="copy">Each opens in the browser <b>and works on its own.</b></p>
+<p class="links"><a href="/software/">Tools page<span aria-hidden="true"> ›</span></a></p></div>
+<ul class="bento tools"><li class="tile tool"><p class="eb">Live</p><h3>NeXus Viewer</h3><p>Quick looks at 3D neutron and X-ray volumes.</p><p class="links"><a href="https://drthyang.com/neutron-nexus-viewer/">Open app<span aria-hidden="true"> ›</span></a><a href="https://github.com/drthyang/neutron-nexus-viewer">GitHub<span aria-hidden="true"> ›</span></a></p><div class="thumb"><canvas data-shape="1" data-n="1300" aria-hidden="true"></canvas></div></li><li class="tile tool"><p class="eb">Public beta</p><h3>MATERIA Workbench</h3><p>Nuclear and magnetic refinement from powder, single-crystal and PDF data.</p><p class="links"><a href="https://drthyang.com/materia-platform/">Open app<span aria-hidden="true"> ›</span></a><a href="https://github.com/drthyang/materia-platform">GitHub<span aria-hidden="true"> ›</span></a></p><div class="thumb"><canvas data-shape="2" data-n="1300" aria-hidden="true"></canvas></div></li><li class="tile tool"><p class="eb">Live</p><h3>NEBULA3D</h3><p>Diffuse-scattering cleanup and 3D-ΔPDF maps.</p><p class="links"><a href="https://drthyang.com/nebula3d/">Open app<span aria-hidden="true"> ›</span></a><a href="https://github.com/drthyang/nebula3d">GitHub<span aria-hidden="true"> ›</span></a></p><div class="thumb"><canvas data-shape="3" data-n="1300" aria-hidden="true"></canvas></div></li><li class="tile tool"><p class="eb">Live, Copilot in beta</p><h3>RMCProfile Workbench</h3><p>Reviews an RMCProfile run from its folder.</p><p class="links"><a href="https://drthyang.com/rmc-toolkits/">Open app<span aria-hidden="true"> ›</span></a><a href="https://github.com/drthyang/rmc-toolkits">GitHub<span aria-hidden="true"> ›</span></a></p><div class="thumb"><canvas data-shape="4" data-n="1300" aria-hidden="true"></canvas></div></li><li class="tile tool"><p class="eb">Live</p><h3>RMC Phonon Dynamics</h3><p>Lattice dynamics from RMC models, on your GPU.</p><p class="links"><a href="https://drthyang.com/rmc-phonon-dynamics/">Open app<span aria-hidden="true"> ›</span></a><a href="https://github.com/drthyang/rmc-phonon-dynamics">GitHub<span aria-hidden="true"> ›</span></a></p><div class="thumb"><canvas data-shape="5" data-n="1300" aria-hidden="true"></canvas></div></li><li class="tile tool"><p class="eb">Beta</p><h3>MOTIF</h3><p>Structure figures sized for the journal.</p><p class="links"><a href="https://drthyang.com/motif/">Open app<span aria-hidden="true"> ›</span></a><a href="https://github.com/drthyang/motif">GitHub<span aria-hidden="true"> ›</span></a></p><div class="thumb"><canvas data-shape="6" data-n="1300" aria-hidden="true"></canvas></div></li><li class="tile tool"><p class="eb">Details to confirm</p><h3>PROFILE</h3><p>A second figure tool.</p><div class="thumb"><canvas data-shape="7" data-n="1300" aria-hidden="true"></canvas></div></li></ul>
+<div class="tile beyond" data-wave="end"><div><p class="eb">Beyond the pipeline</p><h3>Athanor: agentic AI for materials</h3>
+<p>A prototype: an LLM agent proposes candidate materials, a separate critic checks them and deterministic tools screen them.</p></div>
+<p class="links"><a href="https://github.com/drthyang/agentic-ai-materials">GitHub<span aria-hidden="true"> ›</span></a></p></div>
+</div>
+</section>
+<p class="note">These tools are independent, personal open-source projects.</p>
+</div>
+
+<script src="/assets/js/ecosystem.js" defer></script>
