@@ -1,5 +1,10 @@
 <!-- start custom head snippets -->
 
+<!-- Inter: fallback for the shared type where the system font is not SF (same request as the ecosystem page) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
+
 {% if page.url == '/publications/' %}
 {%- assign pubs = site.data.publications | sort: "date" | reverse -%}
 <script type="application/ld+json">

@@ -15,25 +15,17 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
   .software-container {
     display: flex;
     flex-direction: column;
-    gap: 30px; /* Space between projects */
+    gap: 24px; /* Space between projects */
     margin-top: 2rem;
   }
 
   .software-card {
-    /* background: #fff; */
-    border: 1px solid #333;
-    border-radius: 8px;
-    padding: 25px;
+    background: var(--tile);
+    border-radius: 28px;
+    padding: 40px;
     display: flex; /* Makes content side-by-side */
-    gap: 25px;
+    gap: 40px;
     align-items: flex-start;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .software-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-    border-color: #4facfe;
   }
 
   /* Left Side: Text Content */
@@ -45,9 +37,8 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
   .software-figure {
     flex: 0 0 300px; /* Fixed width of 300px for images */
     height: 180px;   /* Fixed height to keep it uniform */
-    background-color: #f5f7fa; /* Placeholder gray background */
-    border-radius: 6px;
-    border: 1px solid #eee;
+    background-color: #000;
+    border-radius: 16px;
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -67,15 +58,17 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
     justify-content: space-between;
     align-items: flex-start;
     margin-bottom: 12px;
-    border-bottom: 1px solid #f0f0f0;
-    padding-bottom: 10px;
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 14px;
     flex-wrap: wrap;
     gap: 10px;
   }
 
   .software-title {
-    font-size: 1.3rem;
-    font-weight: 700;
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.14;
     color: #ffffff;
   }
 
@@ -83,16 +76,29 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
     font-size: 0.85rem;
     color: #4facfe;
     text-decoration: none;
-    font-weight: 600;
-    border: 1px solid #4facfe;
-    padding: 4px 10px;
-    border-radius: 4px;
+    font-weight: 500;
+    border: 1px solid rgba(79, 172, 254, 0.5);
+    padding: 5px 14px;
+    border-radius: 980px;
+    white-space: nowrap;
     transition: all 0.2s;
   }
 
   .software-link:hover {
     background: #4facfe;
-    color: #fff;
+    border-color: #4facfe;
+    color: #001427;
+  }
+
+  /* The web app is the main action: filled; GitHub stays outlined */
+  .software-link:not([href*="github.com"]) {
+    background: #4facfe;
+    border-color: #4facfe;
+    color: #001427;
+  }
+  .software-link:not([href*="github.com"]):hover {
+    background: #73bdff;
+    border-color: #73bdff;
   }
 
   .software-description {
@@ -133,16 +139,15 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
 
   .tag {
     font-size: 0.75rem;
-    background: #222;
-    color: #888;
+    background: rgba(255, 255, 255, 0.08);
+    color: #a1a1a6;
     padding: 4px 10px;
-    border-radius: 4px;
-    border: 1px solid #444;
+    border-radius: 980px;
   }
 
   /* Mobile Responsive: Stack them vertically on small screens */
   @media (max-width: 768px) {
-    .software-card { flex-direction: column-reverse; } /* Image on top */
+    .software-card { flex-direction: column-reverse; padding: 28px; border-radius: 22px; gap: 24px; } /* Image on top */
     .software-figure { flex: none; width: 100%; height: 200px; }
   }
 </style>

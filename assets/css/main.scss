@@ -2,7 +2,22 @@
 # This front matter ensures Jekyll processes the SCSS
 ---
 
-@import "minimal-mistakes/skins/dark"; 
+/* --- 0. SHARED LOOK (matches the Tools ecosystem page) --- */
+/* Set before the skin import: the skin only fills in values left unset. */
+$background-color: #000;
+$primary-color: #4facfe;
+$link-color: #4facfe;
+$link-color-hover: #73bdff;
+$link-color-visited: #4facfe;
+$border-color: #333336;
+$code-background-color: #161617;
+$code-background-color-dark: #1d1d1f;
+$form-background-color: #161617;
+$footer-background-color: #161617;
+$navicon-link-color-hover: #1d1d1f;
+$sans-serif: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+@import "minimal-mistakes/skins/dark";
 @import "minimal-mistakes";
 
 /* --- 1. THEME-AWARE VARIABLES --- */
@@ -114,4 +129,40 @@ sub {
 
 .page__hero--overlay {
   padding: 2.0rem 0;   /* makes banner less tall */
+}
+
+/* --- 5. SHARED SURFACES (tiles, pills, headings) --- */
+/* Used by the page styles on Home, Research and Tools. */
+:root {
+  --tile: #161617;
+  --tile-hover: #1d1d1f;
+  --hairline: rgba(255, 255, 255, 0.1);
+  --muted: #86868b;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, .page__title {
+  letter-spacing: -0.015em;
+}
+
+.masthead {
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* Pill buttons, as on the ecosystem page */
+.btn {
+  border-radius: 980px;
+  padding: 0.55em 1.3em;
+}
+.btn--primary {
+  background: #4facfe;
+  color: #001427;
+}
+.btn--primary:hover {
+  background: #73bdff;
+  color: #001427;
 }

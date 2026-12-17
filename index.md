@@ -9,22 +9,23 @@ description: "Tsung-Han Yang, Ph.D.: materials physicist building physics-ground
 <style>
   /* Hero Section */
   .hero-summary {
-    padding: 2rem 0 1.5rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    margin-bottom: 2rem;
+    padding: 2rem 0 2.5rem;
+    border-bottom: 1px solid var(--hairline);
+    margin-bottom: 3rem;
   }
   .hero-title {
-    font-size: 1.8rem;
-    font-weight: 800;
-    margin-bottom: 0.5rem;
+    font-size: clamp(2.1rem, 3.4vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin-bottom: 0.75rem;
     color: #fff;
-    line-height: 1.15;
+    line-height: 1.07;
   }
   .hero-subtitle {
     font-size: 1.15rem;
     color: #4facfe;
     margin-bottom: 1.5rem;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.4;
   }
   .hero-lede {
@@ -40,10 +41,9 @@ description: "Tsung-Han Yang, Ph.D.: materials physicist building physics-ground
     display: flex;
     align-items: center;
     gap: 12px;
-    background: rgba(79, 172, 254, 0.05);
-    border-left: 4px solid #4facfe;
-    padding: 0.85rem 1.25rem;
-    border-radius: 4px;
+    background: var(--tile);
+    padding: 1rem 1.4rem;
+    border-radius: 18px;
     margin: 1.5rem 0 1.2rem;
     font-size: 1.02rem;
     line-height: 1.6;
@@ -62,35 +62,37 @@ description: "Tsung-Han Yang, Ph.D.: materials physicist building physics-ground
     margin-top: 1.2rem;
   }
   .proof-item {
-    border: 1px solid rgba(79, 172, 254, 0.3);
-    color: #e2f1ff;
-    background: rgba(79, 172, 254, 0.06);
-    border-radius: 6px;
-    padding: 0.45rem 0.75rem;
+    color: #e8e8ed;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 980px;
+    padding: 0.45rem 1rem;
     font-size: 0.88rem;
-    font-weight: 600;
+    font-weight: 500;
   }
   a.proof-item {
     text-decoration: none;
     transition: background 0.2s ease, border-color 0.2s ease;
   }
+  a.proof-item { color: #9fd0ff; }
   a.proof-item:hover {
     background: rgba(79, 172, 254, 0.2);
-    border-color: rgba(79, 172, 254, 0.7);
     color: #ffffff;
   }
 
   /* Section headers */
   .home-section-title {
     color: #fff;
-    font-size: 1.35rem;
-    font-weight: 700;
-    margin: 0 0 0.3rem;
+    font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    margin: 0 0 0.5rem;
   }
   .home-section-sub {
-    color: #8fa8bd;
-    font-size: 0.95rem;
-    margin: 0 0 1.3rem;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0 0 1.6rem;
   }
 
   /* Pillar Strip */
@@ -102,21 +104,20 @@ description: "Tsung-Han Yang, Ph.D.: materials physicist building physics-ground
     margin-bottom: 2.5rem;
   }
   .pillar-card {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-left: 3px solid rgba(79, 172, 254, 0.55);
-    border-radius: 6px;
-    padding: 1rem 1.1rem;
+    background: var(--tile);
+    border-radius: 22px;
+    padding: 1.6rem 1.7rem;
   }
   .pillar-card h4 {
-    margin: 0 0 0.45rem;
+    margin: 0 0 0.55rem;
     color: #fff;
-    font-size: 0.98rem;
-    font-weight: 700;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
   .pillar-card p {
     margin: 0;
-    color: #a8b6c2;
+    color: #b0b0b0;
     font-size: 0.9rem;
     line-height: 1.65;
   }
@@ -152,25 +153,23 @@ description: "Tsung-Han Yang, Ph.D.: materials physicist building physics-ground
     margin-bottom: 2.5rem;
   }
   .core-card {
-    background: rgba(255, 255, 255, 0.02);
-    padding: 1.4rem 1.5rem;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: var(--tile);
+    padding: 2rem;
+    border-radius: 28px;
     display: flex;
     flex-direction: column;
     height: 100%;
-    transition: transform 0.25s ease, border-color 0.25s ease;
+    transition: background 0.25s ease;
   }
   .core-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(79, 172, 254, 0.5);
+    background: var(--tile-hover);
   }
   .core-card h3 {
     margin: 0 0 0.6rem;
     color: #ffffff;
-    font-size: 1.12rem;
-    font-weight: 700;
-    font-family: 'SF Mono', Menlo, monospace;
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
   }
   .core-card p {
     font-size: 0.95rem;
@@ -186,13 +185,11 @@ description: "Tsung-Han Yang, Ph.D.: materials physicist building physics-ground
     margin-bottom: 1rem;
   }
   .mini-tag {
-    background: rgba(79, 172, 254, 0.1);
-    border: 1px solid rgba(79, 172, 254, 0.2);
-    color: #d2e7ff;
-    border-radius: 4px;
-    font-family: 'SF Mono', Menlo, monospace;
-    font-size: 0.72rem;
-    padding: 3px 8px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #d2d2d7;
+    border-radius: 980px;
+    font-size: 0.75rem;
+    padding: 3px 10px;
   }
   .card-links {
     display: flex;
@@ -206,12 +203,13 @@ description: "Tsung-Han Yang, Ph.D.: materials physicist building physics-ground
     color: #4facfe;
   }
   .card-links a.launch {
-    background: rgba(79, 172, 254, 0.12);
-    border: 1px solid rgba(79, 172, 254, 0.35);
-    border-radius: 6px;
-    padding: 0.35rem 0.8rem;
+    background: #4facfe;
+    color: #001427;
+    font-weight: 500;
+    border-radius: 980px;
+    padding: 0.4rem 1.05rem;
   }
-  .card-links a.launch:hover { background: rgba(79, 172, 254, 0.25); }
+  .card-links a.launch:hover { background: #73bdff; }
 
   /* CTA row */
   .cta-row {

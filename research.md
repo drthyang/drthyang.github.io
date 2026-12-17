@@ -32,16 +32,14 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
 
   /* The Project Card (text + figure grid) */
   .project-card {
-    margin-bottom: 4rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid #333;
+    margin-bottom: 24px;
+    padding: 40px;
+    background: var(--tile);
+    border-radius: 28px;
     display: grid;
     grid-template-columns: 1fr 350px; /* Text takes rest, Image is 350px fixed */
     gap: 40px;
     align-items: start;
-  }
-  .project-card:last-of-type {
-    border-bottom: none;
   }
 
   /* Left Column: Text Content */
@@ -53,11 +51,9 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
   /* Right Column: Figure Wrapper */
   .project-figure {
     width: 100%;
-    border-radius: 8px;
+    border-radius: 16px;
     overflow: hidden;
     background: #000;
-    border: 1px solid #333;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
   }
 
   .project-figure img,
@@ -89,10 +85,11 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
   }
 
   .project-title {
-    font-size: 1.4rem;
-    font-weight: 700;
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
     color: #ffffff;
-    line-height: 1.2;
+    line-height: 1.14;
     margin: 0;
   }
 
@@ -104,22 +101,32 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
   }
 
   .project-link {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     color: #4facfe;
-    text-transform: uppercase;
-    font-weight: 600;
-    letter-spacing: 0.05em;
+    font-weight: 500;
     text-decoration: none;
-    border: 1px solid #4facfe;
-    padding: 4px 12px;
-    border-radius: 4px;
+    border: 1px solid rgba(79, 172, 254, 0.5);
+    padding: 5px 14px;
+    border-radius: 980px;
     white-space: nowrap;
     transition: all 0.2s ease;
   }
 
   .project-link:hover {
     background: #4facfe;
-    color: #000;
+    border-color: #4facfe;
+    color: #001427;
+  }
+
+  /* Links that open a web app (▶) are filled */
+  .project-link[href^="https://drthyang.com/"] {
+    background: #4facfe;
+    border-color: #4facfe;
+    color: #001427;
+  }
+  .project-link[href^="https://drthyang.com/"]:hover {
+    background: #73bdff;
+    border-color: #73bdff;
   }
 
   .project-description {
@@ -160,11 +167,10 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
 
   .tag {
     font-size: 0.75rem;
-    background: #222;
-    color: #888;
+    background: rgba(255, 255, 255, 0.08);
+    color: #a1a1a6;
     padding: 4px 10px;
-    border-radius: 4px;
-    border: 1px solid #444;
+    border-radius: 980px;
   }
 
   /* CTA row */
@@ -181,6 +187,8 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
     .project-card {
       grid-template-columns: 1fr;
       gap: 20px;
+      padding: 28px;
+      border-radius: 22px;
     }
 
     .project-figure {
