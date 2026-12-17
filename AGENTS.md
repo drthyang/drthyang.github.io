@@ -21,6 +21,7 @@ Jekyll + Minimal Mistakes (dark skin). Hosted on GitHub Pages at https://drthyan
 - `seo_title:` overrides the `<title>` tag without a visible heading (used on the homepage). `_includes/seo.html` is a copy of the theme file with only that change.
 - `_includes/schema.html` holds the homepage Person JSON-LD; `_includes/head/custom.html` builds publication JSON-LD from `_data/publications.yml`. ORNL appears only as employer, never on the personal projects.
 - `llms.txt` lists the pages and tools in plain text. Update it when a tool is added, renamed or moved.
+- `sitemap-apps.xml` lists the web apps for search engines: they live in their own repositories, so `sitemap.xml` leaves them out. Update it with `llms.txt`. `robots.txt` names both sitemaps (it replaces the one jekyll-sitemap would generate).
 - Search Console / Bing verification codes go in `_config.yml` (`google_site_verification`, `bing_site_verification`).
 
 ## Site structure
