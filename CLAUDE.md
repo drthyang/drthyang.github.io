@@ -5,7 +5,8 @@ Jekyll + Minimal Mistakes (dark skin). Hosted on GitHub Pages at https://drthyan
 ## Tech stack
 - Jekyll with `remote_theme: mmistakes/minimal-mistakes`
 - Ruby version pinned in `.ruby-version`
-- Navigation defined in `_data/navigation.yml`
+- Navigation defined in `_data/navigation.yml`: Work, Publications, About (Research, AI Agents, Tools and Ecosystem are reached from Work and the homepage)
+- Pages without the sidebar use `author_profile: false` and `classes: wide solo` (full width). Don't use the class name `full`: the theme already defines it.
 - Publication data driven by `_data/publications.yml`
 - Tool data driven by `_data/tools.yml`: Tools, Ecosystem, the homepage, `llms.txt` and `sitemap-apps.xml` read their tool names, status, wording and links from it
 - All CSS is inline per page file (no separate per-page stylesheets)
@@ -30,6 +31,7 @@ Jekyll + Minimal Mistakes (dark skin). Hosted on GitHub Pages at https://drthyan
 |---|---|
 | `index.md` | Homepage — hero + two core cards + recent highlights |
 | `about.md` | Bio, skills, education |
+| `work.md` | Work hub (in the menu): research themes, all tools from `_data/tools.yml`, AI agents; links to the detail pages below |
 | `research.md` | Research project cards (splash layout with header image) |
 | `software.md` | Software package cards (splash layout with header image) |
 | `ecosystem.html` | Tools ecosystem: scroll walkthrough of how the tools connect (splash layout; page CSS scoped to `.eco`; script in `assets/js/ecosystem.js`) |

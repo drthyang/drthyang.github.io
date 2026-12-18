@@ -209,7 +209,7 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
     My research joins <strong>a decade of hands-on quantum-materials experiments</strong> with <strong>AI tools that assist the expert judgment</strong> those experiments need.
   </p>
 
-  <div class="project-card">
+  <div class="project-card" id="agentic-ai">
     <div class="project-content">
       <div class="project-kicker">01 &middot; Current Focus</div>
       <div class="project-header">
@@ -235,7 +235,7 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
     </div>
   </div>
 
-  <div class="project-card">
+  <div class="project-card" id="kagome-topology">
     <div class="project-content">
       <div class="project-kicker">02 &middot; Quantum Materials</div>
       <div class="project-header">
@@ -260,7 +260,7 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
     </div>
   </div>
 
-  <div class="project-card">
+  <div class="project-card" id="local-order">
     <div class="project-content">
       <div class="project-kicker">03 &middot; Quantum Materials</div>
       <div class="project-header">
@@ -286,7 +286,7 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
     </div>
   </div>
 
-  <div class="project-card">
+  <div class="project-card" id="lattice-dynamics">
     <div class="project-content">
       <div class="project-kicker">04 &middot; Method Development</div>
       <div class="project-header">
@@ -314,7 +314,7 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
     </div>
   </div>
 
-  <div class="project-card">
+  <div class="project-card" id="experiments">
     <div class="project-content">
       <div class="project-kicker">05 &middot; Foundation</div>
       <div class="project-header">

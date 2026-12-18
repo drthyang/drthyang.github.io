@@ -1,18 +1,14 @@
 main:
+  - title: "Work"
+    url: /work/
+  - title: "Publications"
+    url: /publications/
   - title: "About"
     url: /about/
-  - title: "Research"
-    url: /research/
-  - title: "AI Agents"
-    url: /agents/
-  - title: "Tools"
-    url: /software/
-  - title: "Ecosystem"
-    url: /ecosystem/
+# Notes joins the menu once it has posts (learning-notes.md)
 #  - title: "Notes"
 #    url: /learning-notes/
-  - title: "Publications"
-    url: /publications/    
 # CV link disabled until the PDF is ready to publish
 #  - title: "CV"
 #    url: /assets/resume.pdf
+# Research, AI Agents, Tools and Ecosystem are linked from Work and the homepage.

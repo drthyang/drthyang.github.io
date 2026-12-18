@@ -184,3 +184,39 @@ h1, h2, h3, .page__title {
   font-size: 0.85em;
   margin: 0 0.8rem;
 }
+
+/* --- 6. PAGES WITHOUT THE SIDEBAR --- */
+/* Add `solo` to a page's `classes` (with `author_profile: false`) to give
+   the content the whole width the sidebar would have used. */
+@media (min-width: 1024px) {
+  body.solo .page {
+    float: none;
+    width: 100%;
+    padding-inline-end: 0;
+  }
+}
+
+/* --- 7. ONE PLAIN PAGE HEADER --- */
+/* The theme's page title and the page-head include (used on splash pages,
+   which have no title of their own) look the same on every page. */
+.page__title,
+.page-head h1 {
+  color: #fff;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+.page-head {
+  margin: 0.5rem 0 2.4rem;
+}
+.page-head h1 {
+  margin: 0 0 0.6rem;
+}
+.page-head .page-head__lede {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.5;
+  max-width: 46rem;
+  margin: 0;
+}

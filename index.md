@@ -1,7 +1,7 @@
 ---
 layout: single
 author_profile: false
-classes: wide
+classes: wide solo
 seo_title: "Tsung-Han Yang, Ph.D. — AI for Science × Materials Physics"
 description: "Tsung-Han Yang, Ph.D.: materials physicist building physics-grounded ML and LLM-agent tools for scattering data, and browser apps for structure refinement, diffuse scattering and RMC analysis."
 ---
@@ -130,14 +130,6 @@ description: "Tsung-Han Yang, Ph.D.: materials physicist building physics-ground
     }
     .hero-links a {
       padding: 0.45rem 0.9rem;
-    }
-  }
-  /* No sidebar on the homepage: use the full content width */
-  @media (min-width: 1024px) {
-    body.wide .page {
-      float: none;
-      width: 100%;
-      padding-inline-end: 0;
     }
   }
 

@@ -1,0 +1,9 @@
+{% comment %}
+  The plain page header for splash pages, which show no title of their own.
+  {% include page-head.html lede="One sentence." %} uses the page title;
+  pass title="..." to override it.
+{% endcomment %}
+<header class="page-head">
+  <h1>{{ include.title | default: page.title }}</h1>
+  {% if include.lede %}<p class="page-head__lede">{{ include.lede }}</p>{% endif %}
+</header>
