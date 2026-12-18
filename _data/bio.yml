@@ -1,0 +1,15 @@
+# The two short bios on the About page, written in the third person for
+# talks, posters and announcements. Plain text: the Copy button copies it as is.
+academic: >-
+  Tsung-Han Yang is a materials physicist and postdoctoral researcher at Oak Ridge National
+  Laboratory. Yang studies how structure, disorder and magnetism shape quantum materials,
+  using neutron and X-ray scattering, total scattering and PDF analysis, Reverse Monte Carlo
+  modeling and DFT. Recent work shows a magnetostructural transformation driving a
+  topological Weyl phase transition in a kagome magnet. Yang also builds open-source browser
+  tools and AI agents for scattering analysis, and holds a Ph.D. in Physics from Brown University.
+industry: >-
+  Tsung-Han Yang is a materials scientist working where AI for science meets materials
+  physics, currently a postdoctoral researcher at Oak Ridge National Laboratory (Ph.D. in
+  Physics, Brown University). Yang designs and runs neutron and synchrotron experiments, turns
+  noisy, high-dimensional measurements into validated physical insight, and builds tested
+  browser tools and LLM agents that make that analysis reproducible.

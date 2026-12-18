@@ -1,0 +1,10 @@
+# About page timeline, newest first. `years` is shown as written, e.g. "2023–now";
+# an entry marked `current` with no years shows "Now". Years are still to add.
+- role: Postdoctoral Researcher
+  place: Oak Ridge National Laboratory
+  years: ""
+  current: true
+
+- role: Ph.D. in Physics
+  place: Brown University (Providence, RI)
+  years: ""
