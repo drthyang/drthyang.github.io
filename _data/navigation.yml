@@ -7,6 +7,8 @@ main:
     url: /agents/
   - title: "Tools"
     url: /software/
+  - title: "Ecosystem"
+    url: /ecosystem/
 #  - title: "Notes"
 #    url: /learning-notes/
   - title: "Publications"

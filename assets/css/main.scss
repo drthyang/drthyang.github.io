@@ -178,3 +178,9 @@ h1, h2, h3, .page__title {
   border-color: #4facfe;
   color: #001427;
 }
+
+/* Top menu: slightly smaller text and tighter gaps, so all six items fit beside the title */
+.greedy-nav .visible-links a {
+  font-size: 0.85em;
+  margin: 0 0.8rem;
+}
