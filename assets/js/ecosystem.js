@@ -79,13 +79,20 @@ const cache=[];const pts=i=>cache[i]||(cache[i]=SH[i].make().sort(()=>Math.rando
 
 /* ---------- a set of particles drawn on one canvas ---------- */
 const fit=cv=>{const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=w*.625;cv.width=w*d;cv.height=h*d;cv.getContext('2d').setTransform(d,0,0,d,0,0)};
-const make=(cv,N)=>({cv,cx:cv.getContext('2d'),N,dyn:null,ps:Array.from({length:N},()=>({x:500+gauss()*260,y:312+gauss()*160,tx:500,ty:312,a:0,ta:0,c:'b',s:1.4,k:.035+Math.random()*.05,d:null}))});
+const make=(cv,N)=>({cv,cx:cv.getContext('2d'),N,dyn:null,ps:Array.from({length:N},()=>({x:500+gauss()*260,y:312+gauss()*160,tx:500,ty:312,a:0,ta:0,c:'b',s:1.4,d:null}))});
+/* a change of drawing: every dot eases from where it is to its new place. MOVE is one dot's travel time and
+   SPREAD the spread of start times, in seconds, so a whole change takes about MOVE*1.2 + SPREAD */
+const MOVE=1.7,SPREAD=.9;
+const ease=u=>u<.5?4*u*u*u:1-(-2*u+2)**3/2;
 const form=(S,i)=>{const P=pts(i);for(let j=0;j<S.N;j++){const p=S.ps[j],q=P[j];
- if(q){p.tx=q[0];p.ty=q[1];p.c=q[2];p.ta=q[3];p.s=q[4];p.d=q[5]||null}else{const r=P[j%P.length];p.tx=r[0];p.ty=r[1];p.ta=0;p.d=null}}
- S.dyn=SH[i].dyn||null};
-const paint=(S,t,snap)=>{const{cx,cv,ps}=S,w=cv.clientWidth,h=w*.625,k=w/1000;cx.clearRect(0,0,w,h);
+ if(q){p.tx=q[0];p.ty=q[1];p.c=q[2];p.ta=q[3];p.s=q[4];p.d=q[5]||null}else{const r=P[j%P.length];p.tx=r[0];p.ty=r[1];p.ta=0;p.d=null}
+ p.sx=p.x;p.sy=p.y;p.sa=p.a;p.w=Math.random()*SPREAD;p.m=MOVE*(.8+.4*Math.random())}
+ S.dyn=SH[i].dyn||null;S.t0=null};
+const paint=(S,t,snap,now)=>{const{cx,cv,ps}=S,w=cv.clientWidth,h=w*.625,k=w/1000;cx.clearRect(0,0,w,h);
+ if(!snap&&S.t0==null)S.t0=now;const age=snap?0:(now-S.t0)/1000;
  for(const p of ps){if(S.dyn&&p.d)S.dyn(p,t);
-  if(snap){p.x=p.tx;p.y=p.ty;p.a=p.ta}else{p.x+=(p.tx-p.x)*p.k;p.y+=(p.ty-p.y)*p.k;p.a+=(p.ta-p.a)*.05}
+  if(snap){p.x=p.tx;p.y=p.ty;p.a=p.ta}else{const e=ease(Math.min(1,Math.max(0,(age-p.w)/p.m)));
+   p.x=p.sx+(p.tx-p.sx)*e;p.y=p.sy+(p.ty-p.sy)*e;p.a=p.sa+(p.ta-p.sa)*e}
   if(p.a<.02)continue;const z=Math.max(1,p.s*k*1.15);cx.globalAlpha=p.a;cx.fillStyle=COL[p.c];cx.fillRect(p.x*k-z/2,p.y*k-z/2,z,z)}
  cx.globalAlpha=1};
 
@@ -107,7 +114,7 @@ refine:{a:.02,n:0,v:.3,h:.64,g:.5},local:{a:.03,n:1,v:.5,h:.64,g:.55},workbench:
 phonon:{a:1.3,n:.04,v:1.2,h:.62,g:.6},figures:{a:.18,n:0,v:.4,h:.64,g:.5},all:{a:.8,n:.04,v:.9,h:.62,g:.6},
 calm:{a:.45,n:.03,v:.6,h:.66,g:.45},end:{a:1.1,n:.04,v:.9,h:.56,g:.8}};
 const bg=document.getElementById('waves'),bx=bg.getContext('2d');
-let W=0,H=0,grid=[],t=0,cur={...P.hero},want=P.hero,run=false,sw=0,swT=0;
+let W=0,H=0,grid=[],t=0,cur={...P.hero},want=P.hero,run=false,sw=0,swT=0,last=0;
 const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;bg.width=W*d;bg.height=H*d;bx.setTransform(d,0,0,d,0,0);
  const nx=W<700?76:150,nz=W<700?32:56;grid=[];
  for(let j=nz-1;j>=0;j--)for(let i=0;i<nx;i++)grid.push({x:i/(nx-1)*2-1,z:j/(nz-1),r1:Math.random()*2-1,r2:Math.random()*2-1,ph:Math.random()*6.283});
@@ -122,10 +129,11 @@ const wave=()=>{bx.clearRect(0,0,W,H);const hz=H*cur.h;
   bx.fillStyle=crest>.8&&cur.a>.5?'#dbeeff':'#4facfe';
   const z=Math.max(.8,Math.min(2.3,.95/d));bx.fillRect(sx-z/2,sy-z/2,z,z)}
  bx.globalAlpha=1};
-const loop=()=>{if(reduce.matches){run=false;return}
- for(const k in cur)cur[k]+=(want[k]-cur[k])*.03;sw+=(swT-sw)*.02;t+=.016*cur.v*.42;st+=.016;
+const loop=now=>{if(reduce.matches){run=false;last=0;return}
+ const dt=last?Math.min(.05,(now-last)/1000):1/60,f=dt*60,step=r=>1-Math.pow(1-r,f);last=now;
+ for(const k in cur)cur[k]+=(want[k]-cur[k])*step(.03);sw+=(swT-sw)*step(.02);t+=.96*dt*cur.v*.42;st+=.96*dt;
  const y=scrollY;if(lift&&y<H*1.2)lift.style.transform=`translate3d(0,${y*.2}px,0)`;
- wave();if(inView&&morph.clientWidth)paint(S,st,false);requestAnimationFrame(loop)};
+ wave();if(inView&&morph.clientWidth)paint(S,st,false,now);requestAnimationFrame(loop)};
 const go=()=>{if(reduce.matches){cur={...want};if(lift)lift.style.transform='';wave();if(morph.clientWidth)paint(S,st,true)}else if(!run){run=true;requestAnimationFrame(loop)}};
 const setWave=k=>{want=P[k]||P.calm;if(reduce.matches){cur={...want};wave()}};
 addEventListener('resize',size);reduce.addEventListener('change',go);
