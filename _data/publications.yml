@@ -12,6 +12,9 @@
 - title: "Anomalous Hall Response Induced by Correlated Disorder in the Breathing Kagome Lattice Mn<sub>3</sub>Sn"
   authors: "T.-H. Yang, S. H. Lee, H. Tan, Y. Zhang, B. A. Frandsen, V. Petříček, H. Cao, D. Olds, M. G. Tucker, J. Yan, B. Yan, Z. Mao, and Q. Zhang"
   venue: "arXiv:2609.09699 (under review)"
+  # Homepage "Recent findings": the result in one line, ordered by `featured`.
+  featured: 3
+  finding: "Correlated disorder induces an anomalous Hall response in Mn<sub>3</sub>Sn"
   year: 2026
   date: 2026-09-09
   type: "Preprint"
@@ -23,6 +26,9 @@
 - title: "Intrinsic Topological Weyl Phase Transition Induced by a Magnetostructural Transformation in a Kagome Magnet"
   authors: "T.-H. Yang, S. Okamoto, D. A. Tennant, M. A. McGuire, and Q. Zhang"
   venue: "Nat. Commun. 17, 5063"
+  # Homepage "Recent findings": the result in one line, ordered by `featured`.
+  featured: 1
+  finding: "A magnetostructural transformation drives a topological Weyl phase transition in a kagome magnet"
   year: 2026
   date: 2026-04-11
   type: "Journal"
@@ -34,6 +40,9 @@
 - title: "Simultaneous Development of Antiferromagnetism and Local Symmetry Breaking in a Kagome Magnet (Co<sub>0.45</sub>Fe<sub>0.55</sub>)Sn"
   authors: "T.-H. Yang, S. Gao, Y. Zhang, D. Olds, W. Meier, M. B. Stone, B. C. Sales, A. D. Christianson, and Q. Zhang"
   venue: "J. Am. Chem. Soc. 146, 34374"
+  # Homepage "Recent findings": the result in one line, ordered by `featured`.
+  featured: 2
+  finding: "Antiferromagnetism and local symmetry breaking develop together in a kagome magnet"
   year: 2024
   date: 2024-12-04
   type: "Journal"

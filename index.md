@@ -1,82 +1,144 @@
 ---
 layout: single
-author_profile: true
+author_profile: false
 classes: wide
 seo_title: "Tsung-Han Yang, Ph.D. — AI for Science × Materials Physics"
 description: "Tsung-Han Yang, Ph.D.: materials physicist building physics-grounded ML and LLM-agent tools for scattering data, and browser apps for structure refinement, diffuse scattering and RMC analysis."
 ---
 
 <style>
-  /* Hero Section */
-  .hero-summary {
-    padding: 2rem 0 2.5rem;
+  /* Hero */
+  .hero {
+    padding: 1rem 0 2.6rem;
     border-bottom: 1px solid var(--hairline);
     margin-bottom: 3rem;
   }
-  .hero-title {
-    font-size: clamp(2.1rem, 3.4vw, 3rem);
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    margin-bottom: 0.75rem;
-    color: #fff;
-    line-height: 1.07;
-  }
-  .hero-subtitle {
-    font-size: 1.15rem;
-    color: #4facfe;
-    margin-bottom: 1.5rem;
-    font-weight: 500;
-    line-height: 1.4;
-  }
-  .hero-lede {
-    font-size: 1.08rem;
-    line-height: 1.75;
-    color: #b0b0b0;
-    margin-bottom: 1rem;
-    max-width: 62rem;
-  }
-
-  /* Target Roles Banner */
-  .target-roles-banner {
+  .hero-who {
     display: flex;
     align-items: center;
-    gap: 12px;
-    background: var(--tile);
-    padding: 1rem 1.4rem;
-    border-radius: 18px;
-    margin: 1.5rem 0 1.2rem;
-    font-size: 1.02rem;
+    gap: 1.25rem;
+    margin-bottom: 1.4rem;
+  }
+  .hero-who img {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: none;
+  }
+  .hero-name {
+    color: #fff;
+    font-size: clamp(2.1rem, 4vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin: 0;
+  }
+  .hero .hero-line {
+    color: #f5f5f7;
+    font-size: clamp(1.15rem, 1.9vw, 1.45rem);
+    line-height: 1.45;
+    max-width: 40rem;
+    margin: 0 0 0.9rem;
+  }
+  .hero .hero-meta {
+    color: #86868b;
+    font-size: 0.95rem;
     line-height: 1.6;
-    color: #d8eaff;
+    margin: 0;
   }
-  .target-roles-banner strong {
-    color: #ffffff;
-    font-weight: 700;
-  }
-
-  /* Proof Strip */
-  .proof-strip {
+  .hero-links {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 1.2rem;
+    margin-top: 1.4rem;
   }
-  .proof-item {
+  .hero-links a {
     color: #e8e8ed;
     background: rgba(255, 255, 255, 0.08);
     border-radius: 980px;
-    padding: 0.45rem 1rem;
-    font-size: 0.88rem;
+    padding: 0.45rem 1.1rem;
+    font-size: 0.9rem;
     font-weight: 500;
-  }
-  a.proof-item {
     text-decoration: none;
-    transition: background 0.2s ease, border-color 0.2s ease;
+    transition: background 0.2s ease;
   }
-  a.proof-item { color: #9fd0ff; }
-  a.proof-item:hover {
+  .hero-links a:hover {
     background: rgba(79, 172, 254, 0.2);
-    color: #ffffff;
+    color: #fff;
+  }
+  .hero-links a.primary {
+    background: #4facfe;
+    color: #001427;
+  }
+
+  /* Recent findings: the result leads, the paper is cited underneath */
+  .hero .findings-label {
+    margin: 2.2rem 0 0.8rem;
+    color: #86868b;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .findings {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .finding {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--tile);
+    border-radius: 18px;
+    padding: 1.1rem 1.25rem 1.2rem;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+  .finding:hover {
+    background: var(--tile-hover);
+  }
+  .finding .finding-text {
+    color: #f5f5f7;
+    font-size: 1rem;
+    line-height: 1.45;
+    font-weight: 500;
+    margin: 0;
+  }
+  .finding .finding-cite {
+    color: #86868b;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    margin: 0.7rem 0 0;
+  }
+  .finding:hover .finding-cite {
+    color: #4facfe;
+  }
+  @media (max-width: 900px) {
+    .findings {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 600px) {
+    .hero-who img {
+      width: 64px;
+      height: 64px;
+    }
+    .hero-links {
+      gap: 8px;
+    }
+    .hero-links a {
+      padding: 0.45rem 0.9rem;
+    }
+  }
+  /* No sidebar on the homepage: use the full content width */
+  @media (min-width: 1024px) {
+    body.wide .page {
+      float: none;
+      width: 100%;
+      padding-inline-end: 0;
+    }
   }
 
   /* Section headers */
@@ -108,7 +170,7 @@ description: "Tsung-Han Yang, Ph.D.: materials physicist building physics-ground
     border-radius: 22px;
     padding: 1.6rem 1.7rem;
   }
-  .pillar-card h4 {
+  .pillar-card h3 {
     margin: 0 0 0.55rem;
     color: #fff;
     font-size: 1.1rem;
@@ -232,25 +294,45 @@ description: "Tsung-Han Yang, Ph.D.: materials physicist building physics-ground
   }
 </style>
 
-<div class="hero-summary">
-  <h1 class="hero-title">AI for Science &times; Materials Physics</h1>
-  <p class="hero-subtitle">Physics-Grounded ML & LLM Agents &middot; Scattering Data &middot; Disorder Modeling &middot; Scientific Software</p>
-
-  <p class="hero-lede">
-      I build ML and LLM tools for analyzing complex scattering data — grounded in real materials physics, from sample preparation and neutron/synchrotron/STM measurements to physics-based modeling. My niche is owning the path from material and measurement design to reproducible Python/browser/LLM workflows that produce defensible, structure-property insight rather than black-box predictions.
-  </p>
-
-  <div class="target-roles-banner">
-    <span style="font-size: 1.15rem;">🎯</span>
-    <span><strong>Target Roles:</strong> AI for Science / Materials Informatics &middot; Experimental/Computational Materials Scientist &middot; Materials R&D / Metrology Scientist</span>
+<div class="hero">
+  <div class="hero-who">
+    <img src="{{ site.author.avatar | relative_url }}" alt="Tsung-Han Yang" width="84" height="84">
+    <h1 class="hero-name">Tsung-Han Yang</h1>
+  </div>
+  <!-- Placeholder one-liner (the "builder" draft) until the final wording is chosen. -->
+  <p class="hero-line">Materials physicist who builds tested software and AI agents for scattering data, from measurement to atomic and magnetic structure.</p>
+  <p class="hero-meta">Postdoctoral researcher, Oak Ridge National Laboratory &middot; PhD in Physics, Brown University</p>
+  <div class="hero-links">
+    <!-- Add the CV here as the first link, class="primary", once assets/resume.pdf exists. -->
+    {%- assign wanted = "Google Scholar,GitHub,LinkedIn,Email" | split: "," -%}
+    {%- for w in wanted -%}
+      {%- for link in site.author.links -%}
+        {%- if link.label == w -%}
+          {%- if w == "Email" %}
+    <a href="{{ link.url }}">Email</a>
+          {%- else %}
+    <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{% if w == "Google Scholar" %}Scholar{% else %}{{ w }}{% endif %}</a>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor %}
   </div>
 
-  <div class="proof-strip">
-    <span class="proof-item">Postdoc @ ORNL (Spallation Neutron Source)</span>
-    <a class="proof-item" href="/publications/">First-author: Nature Communications &middot; JACS →</a>
-    <span class="proof-item">Neutron, synchrotron & STM measurements</span>
-    <span class="proof-item">Open-source Python/WebGPU tools</span>
-    <span class="proof-item">Tool-using LLM agents, local-first</span>
+  <p class="findings-label">Recent findings</p>
+  <div class="findings">
+    {%- assign featured = site.data.publications | where_exp: "p", "p.featured" | sort: "featured" -%}
+    {%- for p in featured -%}
+      {%- if p.links.doi and p.links.doi != "" -%}
+        {%- assign href = "https://doi.org/" | append: p.links.doi -%}
+      {%- else -%}
+        {%- assign href = "https://arxiv.org/abs/" | append: p.links.arxiv -%}
+      {%- endif -%}
+      {%- assign first_author = p.authors | split: ", " | first %}
+    <a class="finding" href="{{ href }}" target="_blank" rel="noopener noreferrer">
+      <p class="finding-text">{{ p.finding }}</p>
+      <p class="finding-cite">{{ first_author }} <i>et al.</i>, {{ p.venue | replace: " (under review)", "" }} ({{ p.year }}){% if p.type == "Preprint" %}, under review{% endif %}&nbsp;&rarr;</p>
+    </a>
+    {%- endfor %}
   </div>
 </div>
 
@@ -259,25 +341,25 @@ description: "Tsung-Han Yang, Ph.D.: materials physicist building physics-ground
 
 <div class="pillar-grid">
   <div class="pillar-card">
-    <h4>Synthesis & Sample Prep</h4>
+    <h3>Synthesis & Sample Prep</h3>
     <p>Prepare crystals, polycrystalline samples, and thin films; tune synthesis routes; handle air-sensitive workflows; and screen sample quality before beamtime or surface measurements.</p>
     <p class="pillar-proof"><strong>Proof:</strong> Flux/CVT growth, glovebox synthesis, MBE prep.</p>
     <a class="pillar-link" href="/research/">Research projects →</a>
   </div>
   <div class="pillar-card">
-    <h4>Scattering & Metrology</h4>
+    <h3>Scattering & Metrology</h3>
     <p>Design neutron, synchrotron, and STM measurements, then convert diffraction, PDF, diffuse, inelastic, low-temperature, and high-pressure data into structure-property constraints.</p>
     <p class="pillar-proof"><strong>Proof:</strong> ORNL/SNS; neutron, synchrotron, STM studies.</p>
     <a class="pillar-link" href="/publications/">Publications →</a>
   </div>
   <div class="pillar-card">
-    <h4>Modeling & Interpretation</h4>
+    <h3>Modeling & Interpretation</h3>
     <p>Use DFT, phonons, Reverse Monte Carlo, Rietveld/magnetic refinement, and symmetry analysis to test mechanisms for disorder, magnetism, topology, and lattice dynamics.</p>
     <p class="pillar-proof"><strong>Proof:</strong> Nature Communications, JACS, PRB/PRR studies.</p>
     <a class="pillar-link" href="/publications/">Publications →</a>
   </div>
   <div class="pillar-card">
-    <h4>Scientific Software & AI</h4>
+    <h3>Scientific Software & AI</h3>
     <p>Build Python/HPC and browser-first tools with Pyodide/WebGPU/React, plus AI agents on top of them, with numbers and guardrails in tested code.</p>
     <p class="pillar-proof"><strong>Proof:</strong> MATERIA, NEBULA3D, RMCProfile Workbench, RMC Phonon Dynamics.</p>
     <a class="pillar-link" href="/software/">Packages & tools →</a>
@@ -352,17 +434,6 @@ description: "Tsung-Han Yang, Ph.D.: materials physicist building physics-ground
     </div>
   </div>
 </div>
-
-<h2 class="home-section-title">📌 Recent highlights</h2>
-
-* [**[Preprint]**](https://arxiv.org/abs/2609.09699) First-author **arXiv preprint (2026, under review)** on Mn<sub>3</sub>Sn, showing that correlated local disorder enables an anomalous Hall response forbidden by the average crystal and magnetic symmetry.
-* [**[AI Agents]**](/agents/) **AI agents for scattering analysis:** one design across my scattering tools &mdash; a fixed list of tools on tested scientific cores, with numbers and guardrails in code. Early, solo work, with its limits stated.
-* [**[Software]**](/software/) **MATERIA Workbench (public beta):** crystal & magnetic structure refinement in the browser, cross-checked against GSAS-II and PDFfit2, with MATERIA Copilot, an in-app AI agent whose changes you approve and can undo.
-* [**[Publication]**](/publications/) First-author **Nature Communications (2026)** study on Mn<sub>3</sub>Ga, revealing an intrinsic topological Weyl phase transition near room temperature driven by a magnetostructural transformation.
-* [**[Software]**](/software/) **Athanor (exploratory):** a closed-loop prototype testing whether an LLM agent can help drive materials screening, compared against non-LLM baselines.
-* [**[Software]**](/software/) **NEBULA3D released:** cleans 3D neutron diffuse-scattering data and computes 3D-ΔPDF maps of local disorder, in Python or the browser &mdash; now with NEBULA Pilot, an AI agent that grades and tunes the reduction.
-* [**[Publication]**](/publications/) First-author **JACS (2024)** study on kagome (Co,Fe)Sn, revealing coupling between short-range local disorder and a long-range antiferromagnetic transition.
-* [**[Software]**](/software/) **RMC Phonon Dynamics released:** a browser app that infers harmonic phonon spectra from RMC model ensembles fitted to total-scattering data, with interactive dispersion, mode, and INS views.
 
 <div class="cta-row">
   <a href="/publications/" class="btn btn--primary">View Publications</a>

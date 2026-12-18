@@ -256,7 +256,7 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
       </div>
     </div>
     <div class="project-figure">
-      <img src="/assets/images/mn3ga-weyl-transition.png" alt="Mn3Ga summary figure: the magnetostructural transition between two kagome antiferromagnetic spin structures (top) drives a reorganization of Weyl nodes in the Brillouin zone — a topological Weyl phase transition (bottom)">
+      <img src="/assets/images/mn3ga-weyl-transition.webp" alt="Mn3Ga summary figure: the magnetostructural transition between two kagome antiferromagnetic spin structures (top) drives a reorganization of Weyl nodes in the Brillouin zone — a topological Weyl phase transition (bottom)">
     </div>
   </div>
 
@@ -282,7 +282,7 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
       </div>
     </div>
     <div class="project-figure">
-      <img src="/assets/images/ToC_JACS.png" alt="JACS study: local symmetry breaking coupled to antiferromagnetic order in kagome (Co,Fe)Sn">
+      <img src="/assets/images/ToC_JACS.webp" alt="JACS study: local symmetry breaking coupled to antiferromagnetic order in kagome (Co,Fe)Sn">
     </div>
   </div>
 

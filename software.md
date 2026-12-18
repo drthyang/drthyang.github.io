@@ -155,7 +155,7 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
 <div class="software-container">
 
   <p class="software-description" style="margin: 0 0 0.5rem 0; max-width: 920px;">
-    Browser tools for refinement, diffuse scattering, RMC analysis, phonons and experiment planning. Your data stays on your machine, and several tools have AI agents (<a href="/agents/" style="color: #4facfe;">how they are built</a>). See <a href="/ecosystem/" style="color: #4facfe;">how the tools connect</a>.
+    Browser tools for refinement, diffuse scattering, RMC analysis, phonons, structure figures and experiment planning. Your data stays on your machine, and several tools have AI agents (<a href="/agents/" style="color: #4facfe;">how they are built</a>). See <a href="/ecosystem/" style="color: #4facfe;">how the tools connect</a>.
   </p>
 
   <div class="software-card">
@@ -294,6 +294,32 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
   <div class="software-card">
     <div class="software-content">
       <div class="software-header">
+        <span class="software-title">MOTIF <span style="font-weight: 400; color: #888;">(beta)</span></span>
+        <div style="display: flex; gap: 8px;">
+          <a href="https://drthyang.com/motif/" class="software-link" target="_blank" rel="noopener noreferrer">Web App</a>
+          <a href="https://github.com/drthyang/motif" class="software-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+      <p class="software-subtitle">
+        Figures of crystal and magnetic structures, in the browser.
+      </p>
+      <ul class="case-list">
+        <li>Reads CIF, magnetic CIF and RMCProfile configurations (.rmc6f).</li>
+        <li>Draws coordination polyhedra, magnetic moments, distortion modes and orbital order; folds an RMC supercell onto one averaged cell.</li>
+        <li>Saves the figure as editable SVG or as PNG.</li>
+      </ul>
+      <div class="software-tags">
+        <span class="tag">CIF / mCIF</span><span class="tag">Polyhedra</span><span class="tag">Magnetic Moments</span><span class="tag">SVG Export</span>
+      </div>
+    </div>
+    <div class="software-figure" style="background: #fff;">
+      <img src="/assets/images/motif-polyhedra.webp" alt="MOTIF drawing of LaMnO3: tilted, stretched MnO6 octahedra over 2 × 2 unit cells" loading="lazy">
+    </div>
+  </div>
+
+  <div class="software-card">
+    <div class="software-content">
+      <div class="software-header">
         <span class="software-title">NEXPLAN <span style="font-weight: 400; color: #888;">(work in progress)</span></span>
         <div style="display: flex; gap: 8px;">
           <a href="https://drthyang.com/nexplan/" class="software-link" target="_blank" rel="noopener noreferrer">Web App</a>
@@ -312,8 +338,8 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
         <span class="tag">Experiment Planning</span><span class="tag">TOPAZ / CORELLI</span><span class="tag">NOMAD / POWGEN</span><span class="tag">MCP Agent Tools</span>
       </div>
     </div>
-    <div class="software-figure" style="padding: 20px; text-align: center; color: #b0b0b0; border: 1px dashed #4facfe;">
-      <span>[Experiment Planner]</span>
+    <div class="software-figure" style="background: #fff;">
+      <img src="/assets/images/nexplan-powder.webp" alt="NEXPLAN simulated neutron powder pattern for MgAl2O4 spinel, relative intensity against 2-theta with reflection ticks" loading="lazy">
     </div>
   </div>
 
@@ -333,9 +359,6 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
       <div class="software-tags">
         <span class="tag">LLM Agents</span><span class="tag">Ollama</span><span class="tag">CHGNet</span><span class="tag">Materials Project</span>
       </div>
-    </div>
-    <div class="software-figure" style="padding: 20px; text-align: center; color: #b0b0b0; border: 1px dashed #4facfe;">
-      <span>[Discovery Loop]</span>
     </div>
   </div>
 
