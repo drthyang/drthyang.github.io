@@ -29,18 +29,18 @@ Jekyll + Minimal Mistakes (dark skin). Hosted on GitHub Pages at https://drthyan
 ## Site structure
 | File | Purpose |
 |---|---|
-| `index.md` | Homepage — hero + two core cards + recent highlights |
-| `about.md` | Bio, skills, education |
+| `index.md` | Homepage: name, one line, links, three recent findings, then "Tools I build" (from `_data/tools.yml`) |
+| `about.md` | Intro, short bios to copy (`_data/bio.yml`), timeline (`_data/timeline.yml`), direction, strengths |
 | `work.md` | Work hub (in the menu): research themes, all tools from `_data/tools.yml`, AI agents; links to the detail pages below |
-| `research.md` | Research project cards (splash layout with header image) |
-| `software.md` | Software package cards (splash layout with header image) |
+| `research.md` | Research project cards (splash layout, plain header via `_includes/page-head.html`; cards have anchors used by Work) |
+| `software.md` | Tools page: cards generated from `_data/tools.yml` (splash layout, plain header) |
 | `ecosystem.html` | Tools ecosystem: scroll walkthrough of how the tools connect (splash layout; page CSS scoped to `.eco`; script in `assets/js/ecosystem.js`) |
 | `publications.md` | Publication list rendered from `_data/publications.yml` |
 | `learning-notes.md` | Notes/projects page (currently has placeholder content) |
 | `blog/index.md` | Blog index, posts live in `_posts/` |
 
 ## Known missing files
-- `assets/resume.pdf` — CV download link is live but file not uploaded yet
+- `assets/resume.pdf` — not uploaded yet; the CV links (menu, homepage) stay commented out until it is
 - Several placeholder images in `assets/images/` (see TODO.md for full list)
 
 ## Author info
