@@ -8,6 +8,7 @@ const lift=document.querySelector('.lift');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const gauss=()=>{let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283*Math.random())};
 const COL={b:'#4facfe',w:'#e8f3ff',d:'#2f5f8c',m:'#9fd0ff',r:'#ff8a6b'};
+const RGB={};for(const c in COL){const h=parseInt(COL[c].slice(1),16);RGB[c]=[h>>16,h>>8&255,h&255]}
 
 /* ---------- shapes, in a 1000 x 625 drawing space ---------- */
 const blob=(o,x,y,n,sg,c,a=1,s=1.6)=>{for(let i=0;i<n;i++)o.push([x+gauss()*sg,y+gauss()*sg,c,a,s])};
@@ -79,21 +80,26 @@ const cache=[];const pts=i=>cache[i]||(cache[i]=SH[i].make().sort(()=>Math.rando
 
 /* ---------- a set of particles drawn on one canvas ---------- */
 const fit=cv=>{const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=w*.625;cv.width=w*d;cv.height=h*d;cv.getContext('2d').setTransform(d,0,0,d,0,0)};
-const make=(cv,N)=>({cv,cx:cv.getContext('2d'),N,dyn:null,ps:Array.from({length:N},()=>({x:500+gauss()*260,y:312+gauss()*160,tx:500,ty:312,a:0,ta:0,c:'b',s:1.4,d:null}))});
-/* a change of drawing: every dot eases from where it is to its new place. MOVE is one dot's travel time and
-   SPREAD the spread of start times, in seconds, so a whole change takes about MOVE*1.2 + SPREAD */
+const make=(cv,N)=>({cv,cx:cv.getContext('2d'),N,dyn:null,ps:Array.from({length:N},()=>({x:500+gauss()*260,y:312+gauss()*160,tx:500,ty:312,a:0,ta:0,c:'b',s:1.4,d:null,k:RGB.b.slice(),k0:RGB.b,same:true}))});
+/* a change of drawing: every dot eases from where it is to its new place, and from its colour to its new one,
+   on the same curve. MOVE is one dot's travel time and SPREAD the spread of start times, in seconds, so a
+   whole change takes about MOVE*1.2 + SPREAD */
 const MOVE=1.7,SPREAD=.9;
 const ease=u=>u<.5?4*u*u*u:1-(-2*u+2)**3/2;
 const form=(S,i)=>{const P=pts(i);for(let j=0;j<S.N;j++){const p=S.ps[j],q=P[j];
  if(q){p.tx=q[0];p.ty=q[1];p.c=q[2];p.ta=q[3];p.s=q[4];p.d=q[5]||null}else{const r=P[j%P.length];p.tx=r[0];p.ty=r[1];p.ta=0;p.d=null}
- p.sx=p.x;p.sy=p.y;p.sa=p.a;p.w=Math.random()*SPREAD;p.m=MOVE*(.8+.4*Math.random())}
+ p.sx=p.x;p.sy=p.y;p.sa=p.a;p.k0=p.k.slice();const T=RGB[p.c];p.same=p.k0[0]===T[0]&&p.k0[1]===T[1]&&p.k0[2]===T[2];
+ p.w=Math.random()*SPREAD;p.m=MOVE*(.8+.4*Math.random())}
  S.dyn=SH[i].dyn||null;S.t0=null};
 const paint=(S,t,snap,now)=>{const{cx,cv,ps}=S,w=cv.clientWidth,h=w*.625,k=w/1000;cx.clearRect(0,0,w,h);
  if(!snap&&S.t0==null)S.t0=now;const age=snap?0:(now-S.t0)/1000;
  for(const p of ps){if(S.dyn&&p.d)S.dyn(p,t);
-  if(snap){p.x=p.tx;p.y=p.ty;p.a=p.ta}else{const e=ease(Math.min(1,Math.max(0,(age-p.w)/p.m)));
-   p.x=p.sx+(p.tx-p.sx)*e;p.y=p.sy+(p.ty-p.sy)*e;p.a=p.sa+(p.ta-p.sa)*e}
-  if(p.a<.02)continue;const z=Math.max(1,p.s*k*1.15);cx.globalAlpha=p.a;cx.fillStyle=COL[p.c];cx.fillRect(p.x*k-z/2,p.y*k-z/2,z,z)}
+  const T=RGB[p.c],K=p.k;let col=COL[p.c];
+  if(snap){p.x=p.tx;p.y=p.ty;p.a=p.ta;K[0]=T[0];K[1]=T[1];K[2]=T[2]}else{const e=ease(Math.min(1,Math.max(0,(age-p.w)/p.m)));
+   p.x=p.sx+(p.tx-p.sx)*e;p.y=p.sy+(p.ty-p.sy)*e;p.a=p.sa+(p.ta-p.sa)*e;
+   if(p.same||e>=1){K[0]=T[0];K[1]=T[1];K[2]=T[2]}else{const S0=p.k0;
+    for(let i=0;i<3;i++)K[i]=S0[i]+(T[i]-S0[i])*e;col=`rgb(${K[0]|0},${K[1]|0},${K[2]|0})`}}
+  if(p.a<.02)continue;const z=Math.max(1,p.s*k*1.15);cx.globalAlpha=p.a;cx.fillStyle=col;cx.fillRect(p.x*k-z/2,p.y*k-z/2,z,z)}
  cx.globalAlpha=1};
 
 /* still drawings: the steps on narrow screens and the tool cards */
