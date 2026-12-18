@@ -155,7 +155,7 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
 <div class="software-container">
 
   <p class="software-description" style="margin: 0 0 0.5rem 0; max-width: 920px;">
-    Browser-first research tools for crystal &amp; magnetic structure refinement, RMC analysis, neutron diffuse scattering, phonon dynamics, and experiment planning, several with AI agents that work through the tools&#39; own analyses (<a href="/agents/" style="color: #4facfe;">how the agents are built</a>). These projects emphasize local data privacy, interactive visualization, and deployable workflows that can run directly from GitHub Pages when the science allows it. See <a href="/ecosystem/" style="color: #4facfe;">how the tools connect</a>, from experiment to paper figure.
+    Browser tools for refinement, diffuse scattering, RMC analysis, phonons and experiment planning. Your data stays on your machine, and several tools have AI agents (<a href="/agents/" style="color: #4facfe;">how they are built</a>). See <a href="/ecosystem/" style="color: #4facfe;">how the tools connect</a>.
   </p>
 
   <div class="software-card">
@@ -168,19 +168,15 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
         </div>
       </div>
       <p class="software-subtitle">
-        Crystal and magnetic structure refinement that runs entirely in the browser.
-      </p>
-      <p class="software-description">
-        A public-beta workbench for powder, single-crystal, and pair-distribution-function refinement with X-ray or neutron data, on one engine.
+        Crystal and magnetic structure refinement in the browser (public beta).
       </p>
       <ul class="case-list">
-        <li><strong>Problem:</strong> Refinement means choosing among several specialist packages, each with its own formats and conventions &mdash; a steep start before a first fit.</li>
-        <li><strong>Approach:</strong> A tested TypeScript core (1,700+ tests), cross-checked against GSAS-II and PDFfit2, behind a guided workflow from data import to refined nuclear and magnetic structures.</li>
-        <li><strong>Value:</strong> Nothing to install and data stays local. Fits report correlations and uncertainties, not just an agreement factor.</li>
-        <li><strong>AI agent:</strong> MATERIA Copilot (Claude or a local model) works the fit through the page&#39;s own controls; you approve each change and can undo it, and the engine, not the model, computes every refined value. The same core is open to other agents as MCP tools.</li>
+        <li>Powder, single-crystal and PDF fits with X-ray or neutron data, on one engine.</li>
+        <li>A tested TypeScript core (1,700+ tests), cross-checked against GSAS-II and PDFfit2; fits report correlations and uncertainties.</li>
+        <li><strong>AI agent:</strong> MATERIA Copilot works the fit through the page&#39;s own controls; the same core is open to other agents over MCP.</li>
       </ul>
       <div class="software-tags">
-        <span class="tag">TypeScript</span><span class="tag">Rietveld</span><span class="tag">Single Crystal</span><span class="tag">PDF</span><span class="tag">Magnetic Structures</span><span class="tag">AI Agent</span><span class="tag">MCP Agent Tools</span>
+        <span class="tag">Rietveld</span><span class="tag">PDF</span><span class="tag">Magnetic Structures</span><span class="tag">AI Agent</span>
       </div>
     </div>
     <div class="software-figure">
@@ -200,16 +196,13 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
       <p class="software-subtitle">
         Quick looks at 3D neutron scattering volumes, in the browser.
       </p>
-      <p class="software-description">
-        A no-install viewer for Mantid MDHistoWorkspace and 3D NXdata files, with reciprocal-space slices, line cuts, symmetry averaging, and artifact masking &mdash; then one click hands the cleaned volume to NEBULA3D.
-      </p>
       <ul class="case-list">
-        <li><strong>Problem:</strong> A first look at a 3D single-crystal volume usually means opening Mantid or writing one-off scripts.</li>
-        <li><strong>Approach:</strong> Slices drawn in true reciprocal geometry from the UB matrix, and symmetry averaging applied exactly on the bin grid for any Laue class, with a check that the operations fit the cell.</li>
-        <li><strong>Value:</strong> Opens a 401&sup3; volume in about 2 s with data kept local, compares two temperatures side by side, and exports a symmetrized, masked volume straight into NEBULA3D&#39;s 3D-ΔPDF pipeline.</li>
+        <li>Opens Mantid MDHistoWorkspace and 3D NXdata files; a 401&sup3; volume in about 2 s.</li>
+        <li>Slices and line cuts in true reciprocal geometry, symmetry averaging for any Laue class, and masking.</li>
+        <li>One click hands the cleaned volume to NEBULA3D.</li>
       </ul>
       <div class="software-tags">
-        <span class="tag">JavaScript</span><span class="tag">h5wasm</span><span class="tag">NeXus / Mantid</span><span class="tag">Symmetry Averaging</span><span class="tag">Diffuse Scattering</span>
+        <span class="tag">h5wasm</span><span class="tag">NeXus / Mantid</span><span class="tag">Symmetry Averaging</span><span class="tag">Diffuse Scattering</span>
       </div>
     </div>
     <div class="software-figure">
@@ -229,17 +222,13 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
       <p class="software-subtitle">
         Neutron Elastic Background Utility for Local Analysis and 3D-ΔPDF.
       </p>
-      <p class="software-description">
-        A Python toolkit and browser app that cleans 3D neutron or X-ray diffuse-scattering volumes and computes 3D-ΔPDF maps.
-      </p>
       <ul class="case-list">
-        <li><strong>Problem:</strong> Weak diffuse signal is often buried under powder rings, Bragg peaks, and background before any 3D-ΔPDF interpretation can begin.</li>
-        <li><strong>Approach:</strong> One reproducible pipeline &mdash; powder-ring subtraction, Bragg-peak removal and backfill, background flattening, and the ΔPDF transform &mdash; with visual checks at each step, symmetry averaging so the ΔPDF keeps the declared symmetry, and UB refinement from Bragg-peak positions.</li>
-        <li><strong>Value:</strong> The same pipeline runs natively or entirely in the browser via Pyodide, so every cleanup decision is inspectable and repeatable; 570+ Python and 300+ web tests.</li>
-        <li><strong>AI agent:</strong> NEBULA Pilot, on a local or cloud model, grades each stage from unit-tested metrics, tunes the pipeline within hard limits, and writes a measured analysis report.</li>
+        <li>Cleans 3D diffuse-scattering volumes (powder rings, Bragg peaks, background) and computes 3D-ΔPDF maps.</li>
+        <li>One pipeline, in Python or in the browser via Pyodide, with a visual check at each step; 570+ Python and 300+ web tests.</li>
+        <li><strong>AI agent:</strong> NEBULA Pilot grades each stage and tunes the pipeline within hard limits.</li>
       </ul>
       <div class="software-tags">
-        <span class="tag">Python</span><span class="tag">Pyodide</span><span class="tag">Neutron Scattering</span><span class="tag">Diffuse Scattering</span><span class="tag">3D-ΔPDF</span><span class="tag">AI Agent</span>
+        <span class="tag">Python</span><span class="tag">Pyodide</span><span class="tag">3D-ΔPDF</span><span class="tag">AI Agent</span>
       </div>
     </div>
     <div class="software-figure">
@@ -256,17 +245,16 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
           <a href="https://github.com/drthyang/rmc-toolkits" class="software-link" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
-      <p class="software-description">
-        A no-install browser dashboard for RMCProfile: open a local run folder to review fits, structures, and atomic displacements without uploading data.
+      <p class="software-subtitle">
+        A no-install dashboard for RMCProfile runs, reading the run folder in place.
       </p>
       <ul class="case-list">
-        <li><strong>Problem:</strong> Judging an RMC refinement means reading plots, logs, structures, and fit metrics that live in separate files and tools.</li>
-        <li><strong>Approach:</strong> Reads a run folder in place and brings fits, density maps, displacement analysis, and 3D structures into one view.</li>
-        <li><strong>Value:</strong> Live monitoring while a run writes, and figure export.</li>
-        <li><strong>AI agent (beta):</strong> An AI Copilot that answers questions about the run by calling the Workbench&#39;s own analyses and checking each result; on two local models, 5 and 4 of 6 answers were fully right.</li>
+        <li>Fits, density maps, displacement analysis and 3D structures in one view.</li>
+        <li>Live monitoring while a run writes, and figure export.</li>
+        <li><strong>AI Copilot (beta):</strong> answers questions about the run by calling the Workbench&#39;s own analyses.</li>
       </ul>
       <div class="software-tags">
-        <span class="tag">React</span><span class="tag">RMCProfile</span><span class="tag">WebGPU</span><span class="tag">Three.js</span><span class="tag">AI Copilot</span><span class="tag">Live Monitoring</span>
+        <span class="tag">RMCProfile</span><span class="tag">WebGPU</span><span class="tag">Three.js</span><span class="tag">AI Copilot</span>
       </div>
     </div>
     <div class="software-figure">
@@ -283,16 +271,15 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
           <a href="https://github.com/drthyang/rmc-phonon-dynamics" class="software-link" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
-      <p class="software-description">
-        A browser app that infers harmonic phonon band structures, animated modes, simulated neutron spectra, and DOS from RMCProfile ensembles.
+      <p class="software-subtitle">
+        Phonons from RMCProfile ensembles, in the browser.
       </p>
       <ul class="case-list">
-        <li><strong>Problem:</strong> RMC models capture measured local disorder, but turning them into lattice dynamics usually takes separate scripts and a computing backend.</li>
-        <li><strong>Approach:</strong> Derives phonons from the ensemble's displacement correlations and runs the heavy linear algebra on the user's GPU via WebGPU.</li>
-        <li><strong>Value:</strong> Interactive dispersion curves, mode animation, and simulated INS with phonopy-style export &mdash; no scientific stack to install.</li>
+        <li>Harmonic band structures, animated modes, simulated INS and DOS from the ensemble&#39;s displacement correlations.</li>
+        <li>The heavy linear algebra runs on your GPU via WebGPU; phonopy-style export.</li>
       </ul>
       <div class="software-tags">
-        <span class="tag">React</span><span class="tag">WebGPU</span><span class="tag">RMCProfile</span><span class="tag">Phonons</span><span class="tag">INS</span>
+        <span class="tag">WebGPU</span><span class="tag">RMCProfile</span><span class="tag">Phonons</span><span class="tag">INS</span>
       </div>
     </div>
     <div class="software-figure" style="background: #000;">
@@ -313,18 +300,15 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
         </div>
       </div>
       <p class="software-subtitle">
-        Neutron Experiment Planner: plan diffraction measurements from a crystal structure, in the browser.
-      </p>
-      <p class="software-description">
-        A no-install planner for SNS diffraction experiments: reflections and structure factors from a CIF, powder patterns of NOMAD and POWGEN banks, TOPAZ and CORELLI measurement plans, and MDNorm binning.
+        Neutron Experiment Planner: plan diffraction measurements from a crystal structure.
       </p>
       <ul class="case-list">
-        <li><strong>Problem:</strong> Planning a beamtime means working out, instrument by instrument, which reflections a setting records and what the data will resolve.</li>
-        <li><strong>Approach:</strong> Instrument geometry from Mantid&#39;s instrument definitions and measured peak widths, with every formula and data source documented; geometry and relative Bragg intensities only.</li>
-        <li><strong>AI agent:</strong> The same calculations as 26 MCP tools for AI agents, including hand-offs that write inputs for MATERIA, NEBULA3D, and the NeXus Viewer.</li>
+        <li>Reflections and structure factors from a CIF, NOMAD and POWGEN powder patterns, TOPAZ and CORELLI plans, and MDNorm binning.</li>
+        <li>Geometry from Mantid&#39;s instrument definitions; geometry and relative Bragg intensities only.</li>
+        <li><strong>AI agent:</strong> 26 MCP tools, with hand-offs that write inputs for MATERIA, NEBULA3D and the NeXus Viewer.</li>
       </ul>
       <div class="software-tags">
-        <span class="tag">TypeScript</span><span class="tag">Experiment Planning</span><span class="tag">TOPAZ / CORELLI</span><span class="tag">NOMAD / POWGEN</span><span class="tag">MCP Agent Tools</span>
+        <span class="tag">Experiment Planning</span><span class="tag">TOPAZ / CORELLI</span><span class="tag">NOMAD / POWGEN</span><span class="tag">MCP Agent Tools</span>
       </div>
     </div>
     <div class="software-figure" style="padding: 20px; text-align: center; color: #b0b0b0; border: 1px dashed #4facfe;">
@@ -339,18 +323,14 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
         <a href="https://github.com/drthyang/agentic-ai-materials" class="software-link" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
       <p class="software-subtitle">
-        An early, exploratory prototype — a research direction I am actively learning in, not a finished tool.
-      </p>
-      <p class="software-description">
-        A closed-loop experiment: an LLM agent proposes candidate materials, screens them with physics-grounded surrogate models, and iterates on the results &mdash; on local models by default.
+        An early prototype: can an LLM agent help decide which materials to try next, measurably?
       </p>
       <ul class="case-list">
-        <li><strong>Question:</strong> Can an LLM agent using real domain tools help decide which materials to try next &mdash; measurably, not anecdotally?</li>
-        <li><strong>Approach:</strong> A proposer and an independent critic drive deterministic tools (CHGNet relaxation, convex-hull stability, band-gap models), with every candidate logged.</li>
-        <li><strong>Honest status:</strong> An early prototype. Compared against non-LLM baselines under the same cap on relaxations, not matched on total compute &mdash; results are exploratory.</li>
+        <li>A proposer and an independent critic drive deterministic tools: CHGNet relaxation, convex-hull stability and band-gap models, on local models by default.</li>
+        <li>Compared with non-LLM baselines under the same cap on relaxations, not matched total compute; results are exploratory.</li>
       </ul>
       <div class="software-tags">
-        <span class="tag">Python</span><span class="tag">LLM Agents</span><span class="tag">Ollama</span><span class="tag">CHGNet</span><span class="tag">Materials Project</span>
+        <span class="tag">LLM Agents</span><span class="tag">Ollama</span><span class="tag">CHGNet</span><span class="tag">Materials Project</span>
       </div>
     </div>
     <div class="software-figure" style="padding: 20px; text-align: center; color: #b0b0b0; border: 1px dashed #4facfe;">

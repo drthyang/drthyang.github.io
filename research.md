@@ -206,7 +206,7 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
 <div class="research-container">
 
   <p class="research-lede">
-    My research connects two things usually done by different people: <strong>a decade of hands-on quantum-materials experiments</strong> and <strong>AI systems that assist the expert judgment those experiments require</strong>. Every claim below is grounded in instruments I have operated and analysis loops I have run by hand — before teaching an agent to help.
+    My research joins <strong>a decade of hands-on quantum-materials experiments</strong> with <strong>AI tools that assist the expert judgment</strong> those experiments need.
   </p>
 
   <div class="project-card">
@@ -221,16 +221,13 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
         </div>
       </div>
       <p class="project-description">
-        The expert loop in scattering analysis — freeing parameters, judging residuals, grading a reduction — never got automated. I study how much of it LLM agents can help with when they act only through a fixed list of tested domain tools, with numbers and rules in code (<a href="/agents/">one design across my tools</a>). It is live in <a href="https://drthyang.com/materia-platform/" target="_blank" rel="noopener noreferrer">MATERIA</a>, <a href="https://drthyang.com/nebula3d/" target="_blank" rel="noopener noreferrer">NEBULA3D</a>, <a href="https://drthyang.com/rmc-toolkits/" target="_blank" rel="noopener noreferrer">RMCProfile Workbench</a> (beta) and <a href="https://drthyang.com/nexplan/" target="_blank" rel="noopener noreferrer">NEXPLAN</a> (MCP tools); Athanor tests agent-driven screening against non-LLM baselines. All of it is independent, personal open-source work.
+        <strong>Can LLM agents help with the expert steps of scattering analysis?</strong> Freeing parameters, judging residuals, grading a reduction. My agents act only through a fixed list of tested tools, and the numbers come from code (<a href="/agents/">one design across my tools</a>).
       </p>
-      <p class="project-outcome">
-        <strong>Grounding principles:</strong> changes a person approves and can undo, local-first models, and evals from real failures — not demos.
-      </p>
+      <p class="project-outcome">Independent, personal open-source work.</p>
       <div class="project-tags">
         <span class="tag">LLM Agents</span>
         <span class="tag">MCP Tools</span>
         <span class="tag">Local-First Inference</span>
-        <span class="tag">Evaluation & Baselines</span>
       </div>
     </div>
     <div class="project-figure">
@@ -249,15 +246,12 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
         </div>
       </div>
       <p class="project-description">
-        <strong>Can the lattice switch a Weyl state?</strong> In Mn<sub>3</sub>Ga, neutron diffraction resolved the monoclinic distortion and the magnetic structure across a transition near room temperature. The Weyl points rearrange and the anomalous Hall conductivity reverses sign (<strong>Nat. Commun. 2026</strong>, first author).
+        <strong>Can the lattice switch a Weyl state?</strong> In Mn<sub>3</sub>Ga, neutron diffraction resolved the monoclinic distortion and the magnetic structure across a transition near room temperature: the Weyl points rearrange and the anomalous Hall conductivity reverses sign (<strong>Nat. Commun. 2026</strong>, first author).
       </p>
-      <p class="project-outcome">
-        <strong>Why it matters:</strong> a lattice-coupled route between distinct Weyl states near room temperature — a potential pathway toward antiferromagnetic spintronics.
-      </p>
+      <p class="project-outcome">A potential route toward antiferromagnetic spintronics.</p>
       <div class="project-tags">
         <span class="tag">Kagome Magnets</span>
         <span class="tag">Weyl Topology</span>
-        <span class="tag">Magnetostructural Transition</span>
         <span class="tag">Neutron Diffraction</span>
       </div>
     </div>
@@ -278,20 +272,11 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
         </div>
       </div>
       <p class="project-description">
-        <strong>What happens locally when the spins order?</strong> In kagome (Co,Fe)Sn the average structure stays hexagonal, while PDF and large-box RMC show a local orthorhombic distortion setting in with antiferromagnetic order (<strong>JACS 2024</strong>).
+        <strong>What happens locally when the spins order?</strong> In kagome (Co,Fe)Sn the average structure stays hexagonal, while PDF and RMC show a local orthorhombic distortion setting in with antiferromagnetic order (<strong>JACS 2024</strong>). In Mn<sub>3</sub>Sn, a local distortion and out-of-plane spin canting lift the symmetry constraint on the Hall response (<strong>arXiv 2026</strong>). Also: spin-orbital dimers in GaNb<sub>4</sub>Se<sub>8</sub> (<strong>PRB 2024</strong>) and bond order in GaTa<sub>4</sub>Se<sub>8</sub> (<strong>PRR 2022</strong>).
       </p>
-      <p class="project-description">
-        <strong>Why is there a Hall signal that symmetry forbids?</strong> In Mn<sub>3</sub>Sn, a local lattice distortion and out-of-plane spin canting together lift the symmetry constraint on the Hall response (<strong>arXiv 2026</strong>).
-      </p>
-      <p class="project-description">
-        <strong>Also:</strong> quadrupolar order and spin-orbital dimers in GaNb<sub>4</sub>Se<sub>8</sub> (<strong>PRB 2024</strong>), and bond ordering in GaTa<sub>4</sub>Se<sub>8</sub> (<strong>PRR 2022</strong>).
-      </p>
-      <p class="project-outcome">
-        <strong>The thread:</strong> disorder is not noise — quantifying it is what turns a structure into a mechanism.
-      </p>
+      <p class="project-outcome">Disorder is not noise: quantifying it turns a structure into a mechanism.</p>
       <div class="project-tags">
         <span class="tag">PDF / 3D-&Delta;PDF</span>
-        <span class="tag">Diffuse Scattering</span>
         <span class="tag">RMC Modeling</span>
         <span class="tag">Local Symmetry Breaking</span>
       </div>
@@ -312,15 +297,12 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
         </div>
       </div>
       <p class="project-description">
-        RMC ensembles encode experimentally constrained disorder — but only as static snapshots. I extract dynamics from them: harmonic phonon bands, DOS, and simulated INS inferred from the ensembles and GPU-accelerated with WebGPU, plus 3D-&Delta;PDF pipelines where every cleanup decision is inspectable. Everything ships as browser tools — your own data, nothing to install.
+        <strong>What do static RMC snapshots say about dynamics?</strong> From the ensembles I infer harmonic phonon bands, DOS and simulated INS, GPU-accelerated with WebGPU in the browser.
       </p>
-      <p class="project-outcome">
-        <strong>Outcome:</strong> phonon spectra from RMC models of measured total scattering, with no separate simulation backend — released as working, open-source software.
-      </p>
+      <p class="project-outcome">Open-source, with no separate simulation backend.</p>
       <div class="project-tags">
         <span class="tag">RMC Ensembles</span>
         <span class="tag">Phonons & INS</span>
-        <span class="tag">3D-&Delta;PDF Pipelines</span>
         <span class="tag">WebGPU</span>
       </div>
     </div>
@@ -343,14 +325,11 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
         </div>
       </div>
       <p class="project-description">
-        I have worked hands-on at every step of the pipeline. Synthesis: flux and vapor-transport crystals, inert-atmosphere chemistry, MBE thin films. Measurement: neutron and synchrotron experiments designed and run at ORNL's Spallation Neutron Source and other national facilities, plus STM/SP-STM down to single molecules — under cryogenic, high-pressure, and UHV conditions.
+        Hands-on at every step: flux and vapor-transport crystals and MBE films; neutron and synchrotron experiments at ORNL's Spallation Neutron Source and other national facilities; STM/SP-STM down to single molecules.
       </p>
-      <p class="project-outcome">
-        <strong>Why it matters for AI:</strong> knowing where data comes from — and how it breaks — separates physics-grounded models from black boxes.
-      </p>
+      <p class="project-outcome">Knowing how data is made, and how it breaks, keeps models grounded in physics.</p>
       <div class="project-tags">
         <span class="tag">Crystal Growth & MBE</span>
-        <span class="tag">Measurement Design</span>
         <span class="tag">Neutron & Synchrotron</span>
         <span class="tag">STM / SP-STM</span>
       </div>
