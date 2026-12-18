@@ -168,15 +168,16 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
         </div>
       </div>
       <p class="software-subtitle">
-        Crystal and magnetic structure refinement in the browser (public beta).
+        Crystal and magnetic structure refinement and symmetry analysis in the browser (public beta).
       </p>
       <ul class="case-list">
-        <li>Powder, single-crystal and PDF fits with X-ray or neutron data, on one engine.</li>
-        <li>A tested TypeScript core (1,700+ tests), cross-checked against GSAS-II and PDFfit2; fits report correlations and uncertainties.</li>
+        <li>Rietveld and single-crystal fits for the average structure; PDF and magnetic PDF for the local structure. X-ray or neutron data.</li>
+        <li>Symmetry analysis: the magnetic space groups the propagation vector allows, ranked against the data, and lower-symmetry subgroups refined by their distortion modes.</li>
+        <li>A tested TypeScript core (1,700+ tests), cross-checked against GSAS-II, PDFfit2 and ISODISTORT.</li>
         <li><strong>AI agent:</strong> MATERIA Copilot works the fit through the page&#39;s own controls; the same core is open to other agents over MCP.</li>
       </ul>
       <div class="software-tags">
-        <span class="tag">Rietveld</span><span class="tag">PDF</span><span class="tag">Magnetic Structures</span><span class="tag">AI Agent</span>
+        <span class="tag">Rietveld</span><span class="tag">PDF</span><span class="tag">Magnetic Space Groups</span><span class="tag">Distortion Modes</span>
       </div>
     </div>
     <div class="software-figure">

@@ -290,7 +290,7 @@ description: "Tsung-Han Yang, Ph.D.: materials physicist building physics-ground
 <div class="app-grid">
   <div class="core-card">
     <h3>MATERIA</h3>
-    <p>Crystal &amp; magnetic structure refinement in the browser — powder, single-crystal, and PDF on one engine, cross-checked against GSAS-II and PDFfit2, with MATERIA Copilot, an in-app AI agent that works the fit through the page&#39;s own controls.</p>
+    <p>Crystal &amp; magnetic structure refinement in the browser: Rietveld and single-crystal fits for the average structure, PDF for the local one, plus magnetic and distortion symmetry analysis. With MATERIA Copilot, an in-app AI agent.</p>
     <div class="card-footer">
       <div class="tag-container">
         <span class="mini-tag">Rietveld</span>
