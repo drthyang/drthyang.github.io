@@ -66,7 +66,7 @@ SH[5]={make(){const o=[],s=62,x0=500-6*s,y0=312-3.5*s;
    for(const[dx,dy]of[[-.5,-.5],[.5,-.5],[-.5,.5],[.5,.5]])for(let k=1;k<5;k++){const u=k/5,bx=x+dx*s*u,by=y+dy*s*u;o.push([bx,by,'d',.55,1.1,{bx,by}])}}}
  return o},
  dyn(p,t){const d=p.d,ph=d.bx*6.283/(6*62)-t*.55;p.tx=d.bx+4*Math.cos(ph);p.ty=d.by+15*Math.sin(ph);p.ta=p.ta||.8}};
-SH[6]={make(){const o=[],s=104,X0=500-2.5*s,Y0=272-1.5*s;
+SH[6]={make(){const o=[],s=104,X0=500-2.5*s,Y0=312-1.5*s;
  for(let i=0;i<6;i++)for(let j=0;j<4;j++){const X=X0+i*s,Y=Y0+j*s,th=((i+j)%2?1:-1)*.16,V=[];
   for(let k=0;k<4;k++){const a=th+k*Math.PI/2;V.push([X+Math.cos(a)*s*.5,Y+Math.sin(a)*s*.5])}
   for(let k=0;k<4;k++){const[a,b]=[V[k],V[(k+1)%4]];seg(o,a[0],a[1],b[0],b[1],13,'w',.75,1.2)}
@@ -74,7 +74,7 @@ SH[6]={make(){const o=[],s=104,X0=500-2.5*s,Y0=272-1.5*s;
   for(let k=0;k<30;k++){const u=Math.random()-.5,v=Math.random()-.5,a=th+Math.PI/4;const r=s*.5*Math.SQRT1_2;
    o.push([X+(u*Math.cos(a)-v*Math.sin(a))*r*2*.98,Y+(u*Math.sin(a)+v*Math.cos(a))*r*2*.98,'b',.22,1.2])}
   blob(o,X,Y,7,2.6,'b',1,1.6);for(const v of V)blob(o,v[0],v[1],2,1,'w',.95,1.5)}
- seg(o,170,566,830,566,120,'d',.85,1.1);for(let k=0;k<=10;k++)seg(o,170+k*66,556,170+k*66,566,4,'d',.85,1.1);return o}};
+ return o}};
 SH[7]={make(){const o=[];for(let i=0;i<27;i++)for(let j=0;j<17;j++)o.push([110+i*30,72+j*30,(i+j)%9?'d':'b',(i+j)%9?.6:1,2.2]);return o}};
 const cache=[];const pts=i=>cache[i]||(cache[i]=SH[i].make().sort(()=>Math.random()-.5));
 

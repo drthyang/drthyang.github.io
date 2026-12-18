@@ -21,7 +21,7 @@ The software projects listed here are independent, personal open-source work.
 - [RMCProfile Workbench](https://drthyang.com/rmc-toolkits/): browser dashboard for reviewing RMCProfile refinements from a local run folder ([source](https://github.com/drthyang/rmc-toolkits))
 - [RMC Phonon Dynamics](https://drthyang.com/rmc-phonon-dynamics/): phonon band structures, modes, simulated neutron spectra and DOS from RMCProfile ensembles ([source](https://github.com/drthyang/rmc-phonon-dynamics))
 - [NeXus Viewer](https://drthyang.com/neutron-nexus-viewer/): quick looks at 3D neutron scattering volumes in the browser ([source](https://github.com/drthyang/neutron-nexus-viewer))
-- [MOTIF](https://drthyang.com/motif/): crystal-structure figures sized to a journal column, saved as editable SVG or PNG (beta) ([source](https://github.com/drthyang/motif))
+- [MOTIF](https://drthyang.com/motif/): crystal-structure visualization (polyhedra, magnetic moments, distortion modes), saved as editable SVG or PNG (beta) ([source](https://github.com/drthyang/motif))
 - [NEXPLAN](https://drthyang.com/nexplan/): neutron experiment planner for diffraction measurements (work in progress) ([source](https://github.com/drthyang/nexplan))
 
 ## Profiles
