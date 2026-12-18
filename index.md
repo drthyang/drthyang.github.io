@@ -141,155 +141,102 @@ description: "Tsung-Han Yang, Ph.D.: materials physicist building physics-ground
     }
   }
 
-  /* Section headers */
-  .home-section-title {
+  /* Tools I build: cards read from _data/tools.yml, plus the agents card */
+  .page__content .home-section-title {
     color: #fff;
-    font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+    font-size: clamp(1.4rem, 2.2vw, 1.8rem);
     font-weight: 600;
     letter-spacing: -0.015em;
-    line-height: 1.1;
-    margin: 0 0 0.5rem;
+    line-height: 1.15;
+    margin: 0 0 1rem;
+    border: 0;
+    padding: 0;
   }
-  .home-section-sub {
-    color: var(--muted);
-    font-size: 1rem;
-    line-height: 1.5;
-    margin: 0 0 1.6rem;
-  }
-
-  /* Pillar Strip */
-  .pillar-grid {
+  .work-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 1fr;
-    gap: 1rem;
-    margin-bottom: 2.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
   }
-  .pillar-card {
-    background: var(--tile);
-    border-radius: 22px;
-    padding: 1.6rem 1.7rem;
-  }
-  .pillar-card h3 {
-    margin: 0 0 0.55rem;
-    color: #fff;
-    font-size: 1.1rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .pillar-card p {
-    margin: 0;
-    color: #b0b0b0;
-    font-size: 0.9rem;
-    line-height: 1.65;
-  }
-  .pillar-card .pillar-proof {
-    margin-top: 0.75rem;
-    color: #d2e7ff;
-    font-size: 0.82rem;
-    line-height: 1.5;
-  }
-  .pillar-proof strong {
-    color: #ffffff;
-  }
-  .pillar-card {
+  .work-card {
     display: flex;
     flex-direction: column;
-  }
-  .pillar-link {
-    margin-top: auto;
-    padding-top: 0.7rem;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: #4facfe;
-    text-decoration: none;
-  }
-  .pillar-link:hover { text-decoration: underline; }
-
-  /* App Card Grid */
-  .app-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 1fr;
-    gap: 1.2rem;
-    margin-bottom: 2.5rem;
-  }
-  .core-card {
     background: var(--tile);
-    padding: 2rem;
-    border-radius: 28px;
-    display: flex;
-    flex-direction: column;
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .work-fig {
+    height: 170px;
+    background: #0b0e13;
+  }
+  .work-fig img {
+    display: block;
+    width: 100%;
     height: 100%;
-    transition: background 0.25s ease;
+    object-fit: cover;
   }
-  .core-card:hover {
-    background: var(--tile-hover);
+  .work-fig.contain img {
+    object-fit: contain;
+    padding: 10px;
   }
-  .core-card h3 {
-    margin: 0 0 0.6rem;
-    color: #ffffff;
-    font-size: 1.45rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-  }
-  .core-card p {
-    font-size: 0.95rem;
-    color: #b0b0b0;
-    line-height: 1.6;
-    margin-bottom: 1.1rem;
-  }
-  .card-footer { margin-top: auto; }
-  .tag-container {
+  .work-txt {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: 6px;
-    margin-bottom: 1rem;
+    flex: 1;
+    padding: 1rem 1.15rem 1.15rem;
   }
-  .mini-tag {
-    background: rgba(255, 255, 255, 0.08);
-    color: #d2d2d7;
-    border-radius: 980px;
-    font-size: 0.75rem;
-    padding: 3px 10px;
-  }
-  .card-links {
-    display: flex;
-    gap: 14px;
-    align-items: center;
-  }
-  .card-links a {
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.9rem;
+  .work-card .work-kick {
     color: #4facfe;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0;
   }
-  .card-links a.launch {
-    background: #4facfe;
-    color: #001427;
-    font-weight: 500;
-    border-radius: 980px;
-    padding: 0.4rem 1.05rem;
+  .work-card h3 {
+    color: #f5f5f7;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0;
   }
-  .card-links a.launch:hover { background: #73bdff; }
-
-  /* CTA row */
-  .cta-row {
+  .work-card .work-note {
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .work-links {
     display: flex;
-    justify-content: center;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-top: 3rem;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
   }
-
+  .work-links a,
+  .more-links a {
+    color: #4facfe;
+    text-decoration: none;
+  }
+  .work-links a:hover,
+  .more-links a:hover {
+    text-decoration: underline;
+  }
+  .more-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    margin: 1.6rem 0 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
   @media (max-width: 900px) {
-    .app-grid {
+    .work-grid {
       grid-template-columns: 1fr;
     }
-  }
-  @media (max-width: 768px) {
-    .pillar-grid {
-      grid-template-columns: 1fr;
+    .work-fig {
+      height: 180px;
     }
   }
 </style>
@@ -336,105 +283,37 @@ description: "Tsung-Han Yang, Ph.D.: materials physicist building physics-ground
   </div>
 </div>
 
-<h2 class="home-section-title">Capability map</h2>
-<p class="home-section-sub">Sample → signal → model → software: a connected toolkit for turning hard materials data into decisions.</p>
-
-<div class="pillar-grid">
-  <div class="pillar-card">
-    <h3>Synthesis & Sample Prep</h3>
-    <p>Prepare crystals, polycrystalline samples, and thin films; tune synthesis routes; handle air-sensitive workflows; and screen sample quality before beamtime or surface measurements.</p>
-    <p class="pillar-proof"><strong>Proof:</strong> Flux/CVT growth, glovebox synthesis, MBE prep.</p>
-    <a class="pillar-link" href="/research/">Research projects →</a>
-  </div>
-  <div class="pillar-card">
-    <h3>Scattering & Metrology</h3>
-    <p>Design neutron, synchrotron, and STM measurements, then convert diffraction, PDF, diffuse, inelastic, low-temperature, and high-pressure data into structure-property constraints.</p>
-    <p class="pillar-proof"><strong>Proof:</strong> ORNL/SNS; neutron, synchrotron, STM studies.</p>
-    <a class="pillar-link" href="/publications/">Publications →</a>
-  </div>
-  <div class="pillar-card">
-    <h3>Modeling & Interpretation</h3>
-    <p>Use DFT, phonons, Reverse Monte Carlo, Rietveld/magnetic refinement, and symmetry analysis to test mechanisms for disorder, magnetism, topology, and lattice dynamics.</p>
-    <p class="pillar-proof"><strong>Proof:</strong> Nature Communications, JACS, PRB/PRR studies.</p>
-    <a class="pillar-link" href="/publications/">Publications →</a>
-  </div>
-  <div class="pillar-card">
-    <h3>Scientific Software & AI</h3>
-    <p>Build Python/HPC and browser-first tools with Pyodide/WebGPU/React, plus AI agents on top of them, with numbers and guardrails in tested code.</p>
-    <p class="pillar-proof"><strong>Proof:</strong> MATERIA, NEBULA3D, RMCProfile Workbench, RMC Phonon Dynamics.</p>
-    <a class="pillar-link" href="/software/">Packages & tools →</a>
-  </div>
+<h2 class="home-section-title">Tools I build</h2>
+{% assign home_tools = site.data.tools | where_exp: "t", "t.home" | sort: "home" %}
+<div class="work-grid">
+{% for t in home_tools %}
+  <article class="work-card">
+    <div class="work-fig"><img src="{{ t.image }}" alt="{{ t.alt }}" loading="lazy"></div>
+    <div class="work-txt">
+      <p class="work-kick">{{ t.short | default: t.name }}</p>
+      <h3>{{ t.line }}</h3>
+      <div class="work-links">
+        {% if t.app %}<a href="{{ t.app }}">Open app</a>{% endif %}
+        <a href="/software/#{{ t.id }}">Details</a>
+        {% if t.github %}<a href="{{ t.github }}">Code</a>{% endif %}
+      </div>
+    </div>
+  </article>
+{% endfor %}
+  <article class="work-card">
+    <div class="work-fig contain"><img src="/assets/images/agent-tool-architecture-compact.svg" alt="How the agents are constrained: the model can only call a fixed list of the app's own tools; there is no tool for files, the shell, the web or code execution." loading="lazy"></div>
+    <div class="work-txt">
+      <p class="work-kick">AI agents</p>
+      <h3>Agents that act only through the app's own tools</h3>
+      <p class="work-note">No tool reads files, runs a shell or browses the web. Inputs are checked, and in MATERIA and NEBULA3D changes can wait for approval and be undone.</p>
+      <div class="work-links"><a href="/agents/">How they are built</a></div>
+    </div>
+  </article>
 </div>
 
-<h2 class="home-section-title">Scientific software I ship</h2>
-<p class="home-section-sub">Browser-first research tools for structure refinement and neutron/RMC/phonon analysis: local data, inspectable workflows, and reproducible outputs. <a href="/agents/" style="color: #4facfe; text-decoration: none; font-weight: 600;">How their AI agents are built →</a></p>
-
-<div class="app-grid">
-  <div class="core-card">
-    <h3>MATERIA</h3>
-    <p>Crystal &amp; magnetic structure refinement in the browser: Rietveld and single-crystal fits for the average structure, PDF for the local one, plus magnetic and distortion symmetry analysis. With MATERIA Copilot, an in-app AI agent.</p>
-    <div class="card-footer">
-      <div class="tag-container">
-        <span class="mini-tag">Rietveld</span>
-        <span class="mini-tag">PDF</span>
-        <span class="mini-tag">AI Agent</span>
-      </div>
-      <div class="card-links">
-        <a class="launch" href="https://drthyang.com/materia-platform/">Launch ▶</a>
-        <a href="https://github.com/drthyang/materia-platform">GitHub</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="core-card">
-    <h3>NEBULA3D</h3>
-    <p>Cleans 3D neutron diffuse-scattering volumes and computes 3D-&Delta;PDF maps in the browser via Pyodide, with NEBULA Pilot, an AI agent that grades and tunes each stage within hard limits.</p>
-    <div class="card-footer">
-      <div class="tag-container">
-        <span class="mini-tag">Pyodide</span>
-        <span class="mini-tag">3D-&Delta;PDF</span>
-        <span class="mini-tag">AI Agent</span>
-      </div>
-      <div class="card-links">
-        <a class="launch" href="https://drthyang.com/nebula3d/">Launch ▶</a>
-        <a href="https://github.com/drthyang/nebula3d">GitHub</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="core-card">
-    <h3>RMCProfile Workbench</h3>
-    <p>Dashboard for RMCProfile/STOG refinements — live monitoring, space-group detection, WebGPU KDE slices, and an AI Copilot (beta) that answers questions by running the dashboard&#39;s own analyses.</p>
-    <div class="card-footer">
-      <div class="tag-container">
-        <span class="mini-tag">AI Copilot</span>
-        <span class="mini-tag">WebGPU</span>
-        <span class="mini-tag">RMCProfile</span>
-      </div>
-      <div class="card-links">
-        <a class="launch" href="https://drthyang.com/rmc-toolkits/">Launch ▶</a>
-        <a href="https://github.com/drthyang/rmc-toolkits">GitHub</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="core-card">
-    <h3>RMC Phonon Dynamics</h3>
-    <p>Harmonic phonon band structures, DOS, animated 3D modes, and simulated INS spectra inferred from RMC ensembles — GPU-accelerated in the browser with WebGPU.</p>
-    <div class="card-footer">
-      <div class="tag-container">
-        <span class="mini-tag">WebGPU</span>
-        <span class="mini-tag">Phonons</span>
-        <span class="mini-tag">INS</span>
-      </div>
-      <div class="card-links">
-        <a class="launch" href="https://drthyang.com/rmc-phonon-dynamics/">Launch ▶</a>
-        <a href="https://github.com/drthyang/rmc-phonon-dynamics">GitHub</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="cta-row">
-  <a href="/publications/" class="btn btn--primary">View Publications</a>
-</div>
+<nav class="more-links" aria-label="More">
+  <a href="/ecosystem/">How the tools connect &rarr;</a>
+  <a href="/software/">All tools &rarr;</a>
+  <a href="/research/">Research &rarr;</a>
+  <a href="/publications/">All publications &rarr;</a>
+</nav>

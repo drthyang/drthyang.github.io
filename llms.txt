@@ -11,7 +11,7 @@ The software projects listed here are independent, personal open-source work.
 
 ## Pages
 
-- [Home](https://drthyang.com/): who I am, three recent findings with their papers, capabilities and tools
+- [Home](https://drthyang.com/): who I am, three recent findings with their papers, and the tools I build
 - [About](https://drthyang.com/about/): background, technical strengths and education
 - [Research](https://drthyang.com/research/): LLM agents for scattering analysis; topology and magnetism in kagome metals; local order beyond the average structure; lattice dynamics from RMC models
 - [AI Agents](https://drthyang.com/agents/): how the AI agents in these tools are built: a fixed list of tools on tested scientific cores, with numbers and guardrails in code
