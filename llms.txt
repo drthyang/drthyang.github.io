@@ -11,7 +11,7 @@ The software projects listed here are independent, personal open-source work.
 - [Research](https://drthyang.com/research/): LLM agents for scattering analysis; topology and magnetism in kagome metals; local order beyond the average structure; lattice dynamics from RMC models
 - [AI Agents](https://drthyang.com/agents/): how the AI agents in these tools are built: a fixed list of tools on tested scientific cores, with numbers and guardrails in code
 - [Tools](https://drthyang.com/software/): the research software, with links to each web app and repository
-- [Tools ecosystem](https://drthyang.com/ecosystem/): how the tools pass data to each other, from experiment to paper figure
+- [Tools ecosystem](https://drthyang.com/ecosystem/): how the tools pass data to each other, from experiment to scientific insight
 - [Publications](https://drthyang.com/publications/): peer-reviewed papers and preprints, including first-author work in Nature Communications and JACS
 
 ## Tools
