@@ -12,7 +12,8 @@
 - title: "Anomalous Hall Response Induced by Correlated Disorder in the Breathing Kagome Lattice Mn<sub>3</sub>Sn"
   authors: "T.-H. Yang, S. H. Lee, H. Tan, Y. Zhang, B. A. Frandsen, V. Petříček, H. Cao, D. Olds, M. G. Tucker, J. Yan, B. Yan, Z. Mao, and Q. Zhang"
   venue: "arXiv:2609.09699 (under review)"
-  # Homepage "Recent findings": the result in one line, ordered by `featured`.
+  # `finding` is the result in one line (homepage and Publications);
+  # `featured` orders the homepage "Recent findings".
   featured: 3
   finding: "Correlated disorder induces an anomalous Hall response in Mn<sub>3</sub>Sn"
   year: 2026
@@ -26,9 +27,12 @@
 - title: "Intrinsic Topological Weyl Phase Transition Induced by a Magnetostructural Transformation in a Kagome Magnet"
   authors: "T.-H. Yang, S. Okamoto, D. A. Tennant, M. A. McGuire, and Q. Zhang"
   venue: "Nat. Commun. 17, 5063"
-  # Homepage "Recent findings": the result in one line, ordered by `featured`.
+  # `finding` is the result in one line (homepage and Publications);
+  # `featured` orders the homepage "Recent findings".
   featured: 1
   finding: "A magnetostructural transformation drives a topological Weyl phase transition in a kagome magnet"
+  figure: /assets/images/mn3ga-weyl-transition.webp
+  figure_alt: "Mn3Ga: the magnetostructural transition between two kagome antiferromagnetic spin structures (top) rearranges the Weyl nodes in the Brillouin zone (bottom)"
   year: 2026
   date: 2026-04-11
   type: "Journal"
@@ -40,9 +44,12 @@
 - title: "Simultaneous Development of Antiferromagnetism and Local Symmetry Breaking in a Kagome Magnet (Co<sub>0.45</sub>Fe<sub>0.55</sub>)Sn"
   authors: "T.-H. Yang, S. Gao, Y. Zhang, D. Olds, W. Meier, M. B. Stone, B. C. Sales, A. D. Christianson, and Q. Zhang"
   venue: "J. Am. Chem. Soc. 146, 34374"
-  # Homepage "Recent findings": the result in one line, ordered by `featured`.
+  # `finding` is the result in one line (homepage and Publications);
+  # `featured` orders the homepage "Recent findings".
   featured: 2
   finding: "Antiferromagnetism and local symmetry breaking develop together in a kagome magnet"
+  figure: /assets/images/ToC_JACS.webp
+  figure_alt: "Local symmetry breaking coupled to antiferromagnetic order in kagome (Co,Fe)Sn"
   year: 2024
   date: 2024-12-04
   type: "Journal"
@@ -54,6 +61,7 @@
 - title: "Jahn-Teller Driven Quadrupolar Ordering and Spin-orbital Dimer Formation in GaNb<sub>4</sub>Se<sub>8</sub>"
   authors: "T.-H. Yang, T. Chang, Y.-S. Chen, and K. W. Plumb"
   venue: "Phys. Rev. B 109, 144101"
+  finding: "Quadrupolar order and spin-orbital dimers form in GaNb<sub>4</sub>Se<sub>8</sub>, driven by the Jahn–Teller effect"
   year: 2024
   date: 2024-04-03
   type: "Journal"
@@ -65,6 +73,9 @@
 - title: "Bond Ordering and Molecular Spin-orbital Fluctuations in the Cluster Mott Insulator GaTa<sub>4</sub>Se<sub>8</sub>"
   authors: "T.-H. Yang, S. Kawamoto, T. Higo, S. G. Wang, M. B. Stone, J. Neuefeind, J. P. C. Ruff, A. M. M. Abeykoon, Y.-S. Chen, S. Nakatsuji, and K. W. Plumb"
   venue: "Phys. Rev. Research 4, 033123"
+  finding: "The cluster Mott insulator GaTa<sub>4</sub>Se<sub>8</sub> shows bond order and molecular spin-orbital fluctuations"
+  figure: /assets/images/PRR_GTS.webp
+  figure_alt: "GaTa4Se8: (a) the j = 3/2 levels of a Ta4 cluster, (b) the bonds within a cluster, (c) the cubic F-43m cell above T* and the tetragonal P-42(1)m cell below it, with arrows on the Ta4 clusters"
   year: 2022
   date: 2022-08-11
   type: "Journal"

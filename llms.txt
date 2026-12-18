@@ -18,7 +18,7 @@ The software projects listed here are independent, personal open-source work.
 - [AI Agents](https://drthyang.com/agents/): how the AI agents in these tools are built: a fixed list of tools on tested scientific cores, with numbers and guardrails in code
 - [Tools](https://drthyang.com/software/): the research software, with links to each web app and repository
 - [Tools ecosystem](https://drthyang.com/ecosystem/): how the tools pass data to each other, from experiment to scientific insight
-- [Publications](https://drthyang.com/publications/): peer-reviewed papers and preprints, including first-author work in Nature Communications and JACS
+- [Publications](https://drthyang.com/publications/): peer-reviewed papers and preprints; each first-author paper with its main finding
 
 ## Tools
 

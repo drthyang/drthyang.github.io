@@ -317,7 +317,7 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
       </div>
     </div>
     <div class="project-figure">
-      <img src="/assets/images/PRR_GTS.png" alt="Scattering data from synchrotron and neutron measurements of GaTa4Se8">
+      <img src="/assets/images/PRR_GTS.webp" alt="GaTa4Se8: the j = 3/2 levels of a Ta4 cluster, the bonds within a cluster, and the cubic cell above T* beside the tetragonal cell below it" loading="lazy">
     </div>
   </div>
 

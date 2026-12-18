@@ -7,7 +7,7 @@ Jekyll + Minimal Mistakes (dark skin). Hosted on GitHub Pages at https://drthyan
 - Ruby version pinned in `.ruby-version`
 - Navigation defined in `_data/navigation.yml`: Work, Publications, About (Research, AI Agents, Tools and Ecosystem are reached from Work and the homepage)
 - Pages without the sidebar use `author_profile: false` and `classes: wide solo` (full width). Don't use the class name `full`: the theme already defines it.
-- Publication data driven by `_data/publications.yml`
+- Publication data driven by `_data/publications.yml`. First-author papers carry `finding` (the result in one line, which leads the row on Publications) and, where a real figure from the paper exists, `figure` and `figure_alt`; `featured` puts a finding on the homepage. Don't use concept art as a paper figure.
 - Tool data driven by `_data/tools.yml`: Tools, Ecosystem, the homepage, `llms.txt` and `sitemap-apps.xml` read their tool names, status, wording and links from it
 - All CSS is inline per page file (no separate per-page stylesheets)
 
