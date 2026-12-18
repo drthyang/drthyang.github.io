@@ -1,13 +1,9 @@
 ---
 layout: splash
-title: "Packages & Tools"
-author_profile: true
+title: "Tools"
+author_profile: false
 classes: wide
-header:
-  overlay_image: /assets/images/josh-redd-u_RiRTA_TtY-unsplash.jpg
-  overlay_filter: 0.0
-  caption: "Photo by [Josh Redd](https://unsplash.com/@joshredd?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) on [Unsplash](https://unsplash.com/photos/gold-and-black-leather-textile-u_RiRTA_TtY?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)"
-description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench for crystal and magnetic structure refinement, NEBULA3D for 3D-ΔPDF, RMCProfile Workbench, RMC Phonon Dynamics, NeXus Viewer and NEXPLAN."
+description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench for crystal and magnetic structure refinement, NEBULA3D for 3D-ΔPDF, RMCProfile Workbench, RMC Phonon Dynamics, NeXus Viewer, MOTIF and NEXPLAN."
 ---
 
 <style>
@@ -17,6 +13,9 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
     flex-direction: column;
     gap: 24px; /* Space between projects */
     margin-top: 2rem;
+  }
+  .software-container .page-head {
+    margin-bottom: 0.6rem; /* the column gap adds the rest */
   }
 
   .software-card {
@@ -101,12 +100,6 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
     border-color: #73bdff;
   }
 
-  .software-description {
-    font-size: 1rem;
-    color: #b0b0b0;
-    line-height: 1.6;
-    margin-bottom: 15px;
-  }
   .software-subtitle {
     color: #4facfe;
     font-size: 0.9rem;
@@ -154,9 +147,11 @@ description: "Browser-based research tools by Tsung-Han Yang: MATERIA Workbench 
 
 <div class="software-container">
 
-  <p class="software-description" style="margin: 0 0 0.5rem 0; max-width: 920px;">
-    Browser tools for refinement, diffuse scattering, RMC analysis, phonons, structure figures and experiment planning. Your data stays on your machine, and several tools have AI agents (<a href="/agents/" style="color: #4facfe;">how they are built</a>). See <a href="/ecosystem/" style="color: #4facfe;">how the tools connect</a>.
-  </p>
+
+  <header class="page-head">
+    <h1>Tools</h1>
+    <p class="page-head__lede">Browser tools for refinement, diffuse scattering, RMC analysis, phonons, structure figures and experiment planning. Your data stays on your machine, and several tools have AI agents (<a href="/agents/">how they are built</a>). See <a href="/ecosystem/">how the tools connect</a>.</p>
+  </header>
 
 {% comment %} The cards come from _data/tools.yml. {% endcomment %}
 {% for t in site.data.tools %}{% if t.tools != false %}

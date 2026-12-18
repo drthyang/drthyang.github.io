@@ -1,34 +1,18 @@
 ---
 layout: splash
 title: "Research — AI for Science × Quantum Materials"
-author_profile: true
+author_profile: false
 classes: wide
-header:
-  overlay_image: /assets/images/maria-oleacu-M-TI91UdTxs-unsplash.jpg
-  overlay_filter: 0.0
-  caption: "Photo by [Maria Oleacu](https://unsplash.com/@mari_oleacu?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) on [Unsplash](https://unsplash.com/photos/a-black-and-white-photo-of-sand-and-water-M-TI91UdTxs?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)"
 description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, topology and magnetism in kagome metals, hidden local order beyond the average structure, and lattice dynamics from RMC models."
 ---
 
 <style>
   /* Main Container */
   .research-container {
-    max-width: 1100px;
-    margin: 2rem auto;
+    margin: 2rem 0;
     color: #e0e0e0;
   }
 
-  /* Intro lede */
-  .research-lede {
-    font-size: 1.08rem;
-    line-height: 1.75;
-    color: #b0b0b0;
-    max-width: 62rem;
-    margin: 0 0 3rem;
-  }
-  .research-lede strong {
-    color: #ffffff;
-  }
 
   /* The Project Card (text + figure grid) */
   .project-card {
@@ -205,9 +189,7 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
 
 <div class="research-container">
 
-  <p class="research-lede">
-    My research joins <strong>a decade of hands-on quantum-materials experiments</strong> with <strong>AI tools that assist the expert judgment</strong> those experiments need.
-  </p>
+  {% include page-head.html title="Research" lede="A decade of hands-on quantum-materials experiments, and AI tools that assist the expert judgment those experiments need." %}
 
   <div class="project-card" id="agentic-ai">
     <div class="project-content">
@@ -241,12 +223,12 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
       <div class="project-header">
         <span class="project-title">Topology &times; Magnetism in Kagome Metals</span>
         <div class="project-links-wrapper">
-          <a class="project-link" href="https://doi.org/10.1038/s41467-026-71683-7" target="_blank" rel="noopener noreferrer">Nat. Commun.</a>
+          <a class="project-link" href="https://doi.org/10.1038/s41467-026-71683-7" target="_blank" rel="noopener noreferrer">Paper</a>
           <a class="project-link" href="/publications/">Publications</a>
         </div>
       </div>
       <p class="project-description">
-        <strong>Can the lattice switch a Weyl state?</strong> In Mn<sub>3</sub>Ga, neutron diffraction resolved the monoclinic distortion and the magnetic structure across a transition near room temperature: the Weyl points rearrange and the anomalous Hall conductivity reverses sign (<strong>Nat. Commun. 2026</strong>, first author).
+        <strong>Can the lattice switch a Weyl state?</strong> In Mn<sub>3</sub>Ga, neutron diffraction resolved the monoclinic distortion and the magnetic structure across a transition near room temperature: the Weyl points rearrange and the anomalous Hall conductivity reverses sign (Nat. Commun. 2026, first author).
       </p>
       <p class="project-outcome">A potential route toward antiferromagnetic spintronics.</p>
       <div class="project-tags">
@@ -266,13 +248,13 @@ description: "Research by Tsung-Han Yang: LLM agents for scattering analysis, to
       <div class="project-header">
         <span class="project-title">Hidden Local Order Beyond the Average Structure</span>
         <div class="project-links-wrapper">
-          <a class="project-link" href="https://doi.org/10.1021/jacs.4c09387" target="_blank" rel="noopener noreferrer">JACS</a>
+          <a class="project-link" href="https://doi.org/10.1021/jacs.4c09387" target="_blank" rel="noopener noreferrer">Paper</a>
           <a class="project-link" href="https://arxiv.org/abs/2609.09699" target="_blank" rel="noopener noreferrer">Preprint</a>
           <a class="project-link" href="/publications/">Publications</a>
         </div>
       </div>
       <p class="project-description">
-        <strong>What happens locally when the spins order?</strong> In kagome (Co,Fe)Sn the average structure stays hexagonal, while PDF and RMC show a local orthorhombic distortion setting in with antiferromagnetic order (<strong>JACS 2024</strong>). In Mn<sub>3</sub>Sn, a local distortion and out-of-plane spin canting lift the symmetry constraint on the Hall response (<strong>arXiv 2026</strong>). Also: spin-orbital dimers in GaNb<sub>4</sub>Se<sub>8</sub> (<strong>PRB 2024</strong>) and bond order in GaTa<sub>4</sub>Se<sub>8</sub> (<strong>PRR 2022</strong>).
+        <strong>What happens locally when the spins order?</strong> In kagome (Co,Fe)Sn the average structure stays hexagonal, while PDF and RMC show a local orthorhombic distortion setting in with antiferromagnetic order (JACS 2024). In Mn<sub>3</sub>Sn, a local distortion and out-of-plane spin canting lift the symmetry constraint on the Hall response (arXiv 2026). Also: spin-orbital dimers in GaNb<sub>4</sub>Se<sub>8</sub> (PRB 2024) and bond order in GaTa<sub>4</sub>Se<sub>8</sub> (PRR 2022).
       </p>
       <p class="project-outcome">Disorder is not noise: quantifying it turns a structure into a mechanism.</p>
       <div class="project-tags">
