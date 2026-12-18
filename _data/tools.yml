@@ -1,0 +1,152 @@
+# The tools, in one place. Home, Work, Tools, Ecosystem, llms.txt and
+# sitemap-apps.xml all read from this file, so a tool's name, status, wording
+# and links change here and nowhere else.
+#
+#   id        anchor and key
+#   status    shown as the eyebrow on Ecosystem and Work; on Tools, in brackets
+#             after the name unless it starts with "Live"
+#   line      the short line (Home, Work, Ecosystem)
+#   summary   one sentence (Tools page subtitle, llms.txt)
+#   details   bullets on the Tools page; `agent` adds a bold "AI agent:" bullet
+#   home      order on the homepage "Tools I build" (leave out to skip)
+#   eco       position and dot shape on the Ecosystem page (leave out to skip)
+#   tools     false keeps a tool off the Tools page, llms.txt and the sitemap
+
+- id: materia
+  name: MATERIA Workbench
+  short: MATERIA
+  status: Public beta
+  line: "Average and local structure refinement, with magnetic and distortion symmetry analysis."
+  summary: "Crystal and magnetic structure refinement and symmetry analysis in the browser, from X-ray or neutron data."
+  app: https://drthyang.com/materia-platform/
+  github: https://github.com/drthyang/materia-platform
+  image: /assets/images/materia-workbench.png
+  alt: "MATERIA Workbench: a converged two-phase Mn3Ga + MnO time-of-flight Rietveld refinement with observed, calculated and difference curves and the symmetry-allowed parameter table"
+  details:
+    - "Rietveld and single-crystal fits for the average structure; PDF and magnetic PDF for the local structure."
+    - "Symmetry analysis: the magnetic space groups the propagation vector allows, ranked against the data, and lower-symmetry subgroups refined by their distortion modes."
+    - "A tested TypeScript core (1,700+ tests), cross-checked against GSAS-II, PDFfit2 and ISODISTORT."
+  agent: "MATERIA Copilot works the fit through the page's own controls; the same core is open to other agents over MCP."
+  tags: [Rietveld, PDF, Magnetic Space Groups, Distortion Modes]
+  home: 1
+  eco: 2
+
+- id: nexus
+  name: NeXus Viewer
+  status: Live
+  line: "Quick looks at 3D neutron and X-ray volumes."
+  summary: "Quick looks at 3D neutron and X-ray scattering volumes, in the browser."
+  app: https://drthyang.com/neutron-nexus-viewer/
+  github: https://github.com/drthyang/neutron-nexus-viewer
+  image: /assets/images/nexus-viewer.jpg
+  alt: "NeXus Viewer comparing a synthetic crystal at 300 K and 10 K: HK and HL slices split along the diagonal, with 6/mmm symmetry averaging applied, showing diffuse short-range-order scattering at 300 K condensing into superlattice peaks at 10 K"
+  details:
+    - "Opens Mantid MDHistoWorkspace and 3D NXdata files; a 401&sup3; volume in about 2 s."
+    - "Slices and line cuts in true reciprocal geometry, symmetry averaging for any Laue class, and masking."
+    - "One click hands the cleaned volume to NEBULA3D."
+  tags: [h5wasm, NeXus / Mantid, Symmetry Averaging, Diffuse Scattering]
+  eco: 1
+
+- id: nebula3d
+  name: NEBULA3D
+  status: Live
+  line: "Diffuse-scattering cleanup and 3D-ΔPDF maps."
+  summary: "Neutron Elastic Background Utility for Local Analysis and 3D-ΔPDF: cleans 3D diffuse-scattering volumes and computes 3D-ΔPDF maps."
+  app: https://drthyang.com/nebula3d/
+  github: https://github.com/drthyang/nebula3d
+  image: /assets/images/nebula3d-delta-pdf.jpg
+  alt: "NEBULA3D 3D-ΔPDF view of a synthetic rock-salt dataset: three linked orthogonal real-space cuts through the difference pair-distribution function, with window, contrast and colormap controls"
+  details:
+    - "Cleans out powder rings, Bragg peaks and background, with a visual check at each step."
+    - "One pipeline, in Python or in the browser via Pyodide; 570+ Python and 300+ web tests."
+  agent: "NEBULA Pilot grades each stage and tunes the pipeline within hard limits."
+  tags: [Python, Pyodide, 3D-ΔPDF, AI Agent]
+  home: 2
+  eco: 3
+
+- id: rmc-workbench
+  name: RMCProfile Workbench
+  status: Live, Copilot in beta
+  line: "Reviews an RMCProfile run from its folder."
+  summary: "A no-install dashboard for RMCProfile runs, reading the run folder in place."
+  app: https://drthyang.com/rmc-toolkits/
+  github: https://github.com/drthyang/rmc-toolkits
+  image: /assets/images/rmcprofile-displacement-directions.jpg
+  alt: "RMCProfile Workbench, the Displacement Directions view of a GaTa4Se8 RMC run: displacements for a Ta site binned in solid angle on a hex-tiled sphere, with fixed a/b/c axis views alongside and the site ellipsoids in the folded unit cell"
+  details:
+    - "Fits, density maps, displacement analysis and 3D structures in one view."
+    - "Live monitoring while a run writes, and figure export."
+  agent: "The AI Copilot (beta) answers questions about the run by calling the Workbench's own analyses."
+  tags: [RMCProfile, WebGPU, Three.js, AI Copilot]
+  eco: 4
+
+- id: rmc-phonon
+  name: RMC Phonon Dynamics
+  status: Live
+  line: "Lattice dynamics from RMC models, on your GPU."
+  summary: "Phonons from RMCProfile ensembles, in the browser."
+  app: https://drthyang.com/rmc-phonon-dynamics/
+  github: https://github.com/drthyang/rmc-phonon-dynamics
+  video_webm: /assets/images/phonon-mode.webm
+  video_mp4: /assets/images/phonon-mode.mp4
+  poster: /assets/images/phonon-concept.svg
+  figure_bg: "#000"
+  alt: "Animated phonon eigenvector mode extracted from an RMC ensemble, rendered in 3D"
+  details:
+    - "Harmonic band structures, animated modes, simulated INS and DOS from the ensemble's displacement correlations."
+    - "The heavy linear algebra runs on your GPU via WebGPU; phonopy-style export."
+  tags: [WebGPU, RMCProfile, Phonons, INS]
+  eco: 5
+
+- id: motif
+  name: MOTIF
+  status: Beta
+  line: "Visualize structures, moments and distortion modes."
+  summary: "Figures of crystal and magnetic structures, in the browser."
+  app: https://drthyang.com/motif/
+  github: https://github.com/drthyang/motif
+  image: /assets/images/motif-polyhedra.webp
+  figure_bg: "#fff"
+  alt: "MOTIF drawing of LaMnO3: tilted, stretched MnO6 octahedra over 2 × 2 unit cells"
+  details:
+    - "Reads CIF, magnetic CIF and RMCProfile configurations (.rmc6f)."
+    - "Draws coordination polyhedra, magnetic moments, distortion modes and orbital order; folds an RMC supercell onto one averaged cell."
+    - "Saves the figure as editable SVG or as PNG."
+  tags: [CIF / mCIF, Polyhedra, Magnetic Moments, SVG Export]
+  eco: 6
+
+- id: profile
+  name: PROFILE
+  status: Not yet released
+  line: "A second visualization tool."
+  eco: 7
+  tools: false
+
+- id: nexplan
+  name: NEXPLAN
+  status: Work in progress
+  line: "Plan diffraction measurements from a crystal structure."
+  summary: "Neutron Experiment Planner: plan diffraction measurements from a crystal structure."
+  app: https://drthyang.com/nexplan/
+  github: https://github.com/drthyang/nexplan
+  image: /assets/images/nexplan-powder.webp
+  figure_bg: "#fff"
+  alt: "NEXPLAN simulated neutron powder pattern for MgAl2O4 spinel, relative intensity against 2-theta with reflection ticks"
+  details:
+    - "Reflections and structure factors from a CIF, NOMAD and POWGEN powder patterns, TOPAZ and CORELLI plans, and MDNorm binning."
+    - "Geometry from Mantid's instrument definitions; geometry and relative Bragg intensities only."
+  agent: "26 MCP tools, with hand-offs that write inputs for MATERIA, NEBULA3D and the NeXus Viewer."
+  tags: [Experiment Planning, TOPAZ / CORELLI, NOMAD / POWGEN, MCP Agent Tools]
+
+- id: athanor
+  name: "Athanor: agentic AI for materials"
+  status: Exploratory
+  line: "A prototype: an LLM agent proposes candidate materials, a separate critic checks them and deterministic tools screen them."
+  summary: "An early prototype: can an LLM agent help decide which materials to try next, measurably?"
+  github: https://github.com/drthyang/agentic-ai-materials
+  details:
+    - "A proposer and an independent critic drive deterministic tools: CHGNet relaxation, convex-hull stability and band-gap models, on local models by default."
+    - "Compared with non-LLM baselines under the same cap on relaxations, not matched total compute; results are exploratory."
+  tags: [LLM Agents, Ollama, CHGNet, Materials Project]
+  beyond: true
+  sitemap: false

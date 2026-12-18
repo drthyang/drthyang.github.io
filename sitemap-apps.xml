@@ -5,13 +5,9 @@ sitemap: false
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The web apps live in their own repositories but are served under this domain,
      so jekyll-sitemap (which lists only this repository's pages) leaves them out.
-     Keep this list in step with the tools in llms.txt. -->
+     The list comes from _data/tools.yml. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>{{ site.url }}/materia-platform/</loc></url>
-  <url><loc>{{ site.url }}/nebula3d/</loc></url>
-  <url><loc>{{ site.url }}/rmc-toolkits/</loc></url>
-  <url><loc>{{ site.url }}/rmc-phonon-dynamics/</loc></url>
-  <url><loc>{{ site.url }}/neutron-nexus-viewer/</loc></url>
-  <url><loc>{{ site.url }}/motif/</loc></url>
-  <url><loc>{{ site.url }}/nexplan/</loc></url>
+{%- for t in site.data.tools %}{% if t.app and t.tools != false and t.sitemap != false %}
+  <url><loc>{{ t.app }}</loc></url>
+{%- endif %}{% endfor %}
 </urlset>

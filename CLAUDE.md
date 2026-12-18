@@ -7,6 +7,7 @@ Jekyll + Minimal Mistakes (dark skin). Hosted on GitHub Pages at https://drthyan
 - Ruby version pinned in `.ruby-version`
 - Navigation defined in `_data/navigation.yml`
 - Publication data driven by `_data/publications.yml`
+- Tool data driven by `_data/tools.yml`: Tools, Ecosystem, the homepage, `llms.txt` and `sitemap-apps.xml` read their tool names, status, wording and links from it
 - All CSS is inline per page file (no separate per-page stylesheets)
 
 ## Key conventions
@@ -20,8 +21,8 @@ Jekyll + Minimal Mistakes (dark skin). Hosted on GitHub Pages at https://drthyan
 - Each page sets a one-sentence `description:` in front matter (the search snippet). Never use `|` in descriptions: the theme runs them through Markdown, which turns pipes into a table.
 - `seo_title:` overrides the `<title>` tag without a visible heading (used on the homepage). `_includes/seo.html` is a copy of the theme file with only that change.
 - `_includes/schema.html` holds the homepage Person JSON-LD; `_includes/head/custom.html` builds publication JSON-LD from `_data/publications.yml`. ORNL appears only as employer, never on the personal projects.
-- `llms.txt` lists the pages and tools in plain text. Update it when a tool is added, renamed or moved.
-- `sitemap-apps.xml` lists the web apps for search engines: they live in their own repositories, so `sitemap.xml` leaves them out. Update it with `llms.txt`. `robots.txt` names both sitemaps (it replaces the one jekyll-sitemap would generate).
+- `llms.txt` lists the pages and tools in plain text. Its tool list is generated from `_data/tools.yml`; edit the page list by hand.
+- `sitemap-apps.xml` lists the web apps for search engines: they live in their own repositories, so `sitemap.xml` leaves them out. It is generated from `_data/tools.yml`. `robots.txt` names both sitemaps (it replaces the one jekyll-sitemap would generate).
 - Search Console / Bing verification codes go in `_config.yml` (`google_site_verification`, `bing_site_verification`).
 
 ## Site structure

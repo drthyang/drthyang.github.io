@@ -1,3 +1,8 @@
+---
+layout: null
+sitemap: false
+permalink: /llms.txt
+---
 # Tsung-Han Yang, Ph.D.
 
 > Materials physicist working on AI for Science: physics-grounded ML and LLM-agent tools for scattering data, and browser-based scientific software for structure refinement, diffuse scattering and Reverse Monte Carlo (RMC) analysis. Postdoctoral researcher at Oak Ridge National Laboratory; Ph.D. in Physics, Brown University.
@@ -16,14 +21,8 @@ The software projects listed here are independent, personal open-source work.
 
 ## Tools
 
-- [MATERIA Workbench](https://drthyang.com/materia-platform/): crystal and magnetic structure refinement in the browser: Rietveld and single-crystal fits for the average structure, PDF and magnetic PDF for the local structure, magnetic space-group and distortion-mode analysis; X-ray or neutron ([source](https://github.com/drthyang/materia-platform))
-- [NEBULA3D](https://drthyang.com/nebula3d/): cleans 3D neutron or X-ray diffuse-scattering volumes and computes 3D-ΔPDF maps, in the browser or Python ([source](https://github.com/drthyang/nebula3d))
-- [RMCProfile Workbench](https://drthyang.com/rmc-toolkits/): browser dashboard for reviewing RMCProfile refinements from a local run folder ([source](https://github.com/drthyang/rmc-toolkits))
-- [RMC Phonon Dynamics](https://drthyang.com/rmc-phonon-dynamics/): phonon band structures, modes, simulated neutron spectra and DOS from RMCProfile ensembles ([source](https://github.com/drthyang/rmc-phonon-dynamics))
-- [NeXus Viewer](https://drthyang.com/neutron-nexus-viewer/): quick looks at 3D neutron scattering volumes in the browser ([source](https://github.com/drthyang/neutron-nexus-viewer))
-- [MOTIF](https://drthyang.com/motif/): crystal-structure visualization (polyhedra, magnetic moments, distortion modes), saved as editable SVG or PNG (beta) ([source](https://github.com/drthyang/motif))
-- [NEXPLAN](https://drthyang.com/nexplan/): neutron experiment planner for diffraction measurements (work in progress) ([source](https://github.com/drthyang/nexplan))
-
+{% for t in site.data.tools %}{% if t.tools != false %}{% assign st = t.status | downcase %}- [{{ t.name }}]({% if t.app %}{{ t.app }}{% else %}{{ t.github }}{% endif %}){% unless st contains "live" %} ({{ st }}){% endunless %}: {{ t.summary }}{% if t.app and t.github %} ([source]({{ t.github }})){% endif %}
+{% endif %}{% endfor %}
 ## Profiles
 
 - [GitHub](https://github.com/drthyang)
